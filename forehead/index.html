@@ -418,7 +418,7 @@ footer.foot{padding:70px 0 44px;text-align:center;font-size:10px;letter-spacing:
 
   /* ---------- decks ---------- */
   const splitWords = s => [...new Set(String(s).split(/\n|\||,/).map(w => w.trim()).filter(Boolean))];
-  const BUILTIN = (window.DECKS || []).map(d => ({ ...d, words: splitWords(d.words) }));
+  const BUILTIN = (window.DECKS || []).map(d => ({ ...d, words: [...new Set(d.words.split("|").map(w => w.trim()).filter(Boolean))] }));
   const allDecks = () => [...BUILTIN, ...custom.map(d => ({ ...d, group: "Your decks", custom: true }))];
   const findDeck = id => allDecks().find(d => d.id === id);
   const groupList = () => ["Your decks", ...(window.DECK_GROUPS || [])];
