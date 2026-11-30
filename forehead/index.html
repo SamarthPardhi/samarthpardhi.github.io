@@ -1,0 +1,826 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<meta name="theme-color" content="#15131f">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Tilt!">
+<meta name="description" content="Tilt! — a phone-on-your-forehead guessing game with 35 decks: Bollywood, cricket, movies, TV, anime, art, sports, science, finance and more.">
+<title>Tilt! — the forehead guessing game</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🤔</text></svg>">
+<style>
+  :root{
+    --bg:#15131f; --panel:#1f1c2e; --panel2:#29253d; --text:#f6f3ff; --muted:#a8a2c4;
+    --accent:#ffcc33; --good:#22c55e; --bad:#f97316; --deck:#7c3aed;
+    --radius:18px;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;height:100%;background:var(--bg);color:var(--text);
+    font-family:ui-rounded,"SF Pro Rounded",system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+    overscroll-behavior:none}
+  button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+  input,textarea{font:inherit}
+  .screen{display:none;min-height:100%}
+  .screen.active{display:block}
+  .hidden{display:none!important}
+
+  /* ---------- HOME ---------- */
+  #home{padding:calc(16px + env(safe-area-inset-top)) 16px calc(110px + env(safe-area-inset-bottom));max-width:1100px;margin:0 auto}
+  .top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+  .logo{font-size:clamp(34px,7vw,56px);font-weight:900;letter-spacing:-1px;margin:0;line-height:1}
+  .logo span{display:inline-block;color:var(--accent);transform:rotate(-12deg)}
+  .tag{color:var(--muted);margin:6px 0 0;font-size:15px}
+  .pill-btn{background:var(--panel2);padding:10px 14px;border-radius:999px;font-weight:700;font-size:14px;white-space:nowrap}
+  .pill-btn:hover{background:#363050}
+  .pill-btn.primary{background:var(--accent);color:#1b1500}
+  .bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:18px 0 8px;
+       background:var(--panel);padding:12px;border-radius:var(--radius)}
+  .search{flex:1 1 200px;min-width:0;background:var(--bg);border:1px solid #3a3552;color:var(--text);
+          border-radius:12px;padding:10px 12px;font-size:15px;outline:none}
+  .search:focus{border-color:var(--accent)}
+  .seg{display:flex;background:var(--bg);border-radius:12px;padding:3px}
+  .seg button{padding:7px 11px;border-radius:9px;font-weight:700;font-size:14px;color:var(--muted)}
+  .seg button.on{background:var(--accent);color:#1b1500}
+  .lbl{font-size:12px;color:var(--muted);font-weight:700;text-transform:uppercase;letter-spacing:.06em}
+  .toggle{display:flex;align-items:center;gap:6px;font-size:14px;font-weight:700;color:var(--muted);padding:6px 8px;border-radius:10px}
+  .toggle.on{color:var(--text)}
+  .toggle .dot{width:30px;height:18px;border-radius:9px;background:#3a3552;position:relative;transition:.2s}
+  .toggle .dot::after{content:"";position:absolute;top:2px;left:2px;width:14px;height:14px;border-radius:50%;background:#fff;transition:.2s}
+  .toggle.on .dot{background:var(--good)}
+  .toggle.on .dot::after{left:14px}
+
+  h2.group{font-size:15px;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);margin:26px 4px 10px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+  .deck{position:relative;text-align:left;border-radius:var(--radius);padding:14px 14px 12px;min-height:118px;
+        background:linear-gradient(150deg,var(--c) 0%,color-mix(in srgb,var(--c) 55%,#000) 100%);
+        box-shadow:0 6px 0 color-mix(in srgb,var(--c) 45%,#000);transition:transform .12s,box-shadow .12s;
+        display:flex;flex-direction:column;justify-content:space-between;overflow:hidden}
+  .deck:hover{transform:translateY(-2px)}
+  .deck:active{transform:translateY(4px);box-shadow:0 2px 0 color-mix(in srgb,var(--c) 45%,#000)}
+  .deck .em{font-size:34px;line-height:1}
+  .deck .nm{font-weight:800;font-size:16px;line-height:1.15;margin-top:8px;text-shadow:0 1px 2px #0005}
+  .deck .ct{font-size:12px;opacity:.85;font-weight:700;margin-top:4px}
+  .deck .best{position:absolute;top:10px;right:10px;font-size:11px;font-weight:800;background:#0006;padding:3px 7px;border-radius:999px}
+  .deck.sel{outline:4px solid var(--accent);outline-offset:2px}
+  .deck.sel::after{content:"✓";position:absolute;top:8px;right:10px;background:var(--accent);color:#1b1500;font-weight:900;
+        width:26px;height:26px;border-radius:50%;display:grid;place-items:center}
+  .deck .tools{display:flex;gap:6px;margin-top:8px}
+  .deck .tools span{font-size:12px;background:#0005;padding:4px 8px;border-radius:8px;font-weight:700}
+  .deck.add{--c:#3a3552;border:2px dashed #6b6390;box-shadow:none;align-items:center;justify-content:center;text-align:center}
+  .empty{color:var(--muted);padding:30px;text-align:center}
+
+  #mixbar{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(16px + env(safe-area-inset-bottom));
+          background:var(--panel2);border:1px solid #4a4466;border-radius:999px;padding:8px;display:flex;gap:8px;
+          box-shadow:0 10px 30px #0008;z-index:20;align-items:center}
+  #mixbar .info{padding:0 10px;font-weight:700;font-size:14px;color:var(--muted)}
+
+  .hof{margin-top:30px;background:var(--panel);border-radius:var(--radius);padding:16px}
+  .hof h3{margin:0 0 10px}
+  .hof ol{margin:0;padding-left:22px}
+  .hof li{padding:4px 0;color:var(--muted)}
+  .hof li b{color:var(--text)}
+  footer{color:var(--muted);text-align:center;font-size:13px;margin-top:30px}
+
+  /* ---------- READY ---------- */
+  #ready{padding:calc(20px + env(safe-area-inset-top)) 20px 30px;max-width:640px;margin:0 auto;text-align:center}
+  #ready .big{font-size:72px;margin-top:10px}
+  #ready h2{font-size:30px;margin:6px 0 2px}
+  #ready .sub{color:var(--muted);margin:0 0 22px}
+  .howcard{background:var(--panel);border-radius:var(--radius);padding:16px;text-align:left;margin-bottom:16px}
+  .howcard .row{display:flex;gap:12px;align-items:center;padding:6px 0}
+  .howcard .ico{font-size:28px;width:40px;text-align:center}
+  .howcard small{color:var(--muted)}
+  .name-in{width:100%;background:var(--panel);border:1px solid #3a3552;color:var(--text);border-radius:12px;padding:12px 14px;
+           font-size:17px;outline:none;margin:6px 0 16px;text-align:center}
+  .name-in:focus{border-color:var(--accent)}
+  .go{width:100%;font-size:22px;font-weight:900;padding:18px;border-radius:var(--radius);background:var(--accent);color:#1b1500;
+      box-shadow:0 6px 0 #b38600}
+  .go:active{transform:translateY(4px);box-shadow:0 2px 0 #b38600}
+  .link{color:var(--muted);margin-top:14px;font-weight:700;padding:10px}
+  .rotate-hint{display:none;color:var(--accent);font-weight:700;margin-bottom:12px}
+  @media (orientation:portrait) and (pointer:coarse){ .rotate-hint{display:block} }
+
+  /* ---------- PLAY ---------- */
+  #play{position:fixed;inset:0;background:var(--deck);overflow:hidden;user-select:none;-webkit-user-select:none;touch-action:none}
+  #play.active{display:block}
+  .hud{position:absolute;top:0;left:0;right:0;display:flex;justify-content:space-between;align-items:center;
+       padding:calc(10px + env(safe-area-inset-top)) calc(14px + env(safe-area-inset-right)) 0 calc(14px + env(safe-area-inset-left));z-index:3}
+  .hud .chip{background:#0004;border-radius:999px;padding:8px 16px;font-weight:900;font-size:clamp(16px,3.4vmin,26px)}
+  .hud .pause{width:46px;height:46px;border-radius:50%;background:#0004;font-size:20px;font-weight:900}
+  #timer.low{background:#ef4444;animation:pulse 1s infinite}
+  @keyframes pulse{50%{transform:scale(1.08)}}
+  .zone{position:absolute;top:0;bottom:0;width:50%;z-index:1;display:flex;align-items:flex-end;padding:0 0 calc(16px + env(safe-area-inset-bottom));
+        font-weight:800;font-size:clamp(13px,2.6vmin,18px);opacity:.55}
+  .zone.l{left:0;justify-content:flex-start;padding-left:calc(18px + env(safe-area-inset-left))}
+  .zone.r{right:0;justify-content:flex-end;padding-right:calc(18px + env(safe-area-inset-right))}
+  .zone:active{background:#ffffff10}
+  #wordbox{position:absolute;left:4vw;right:4vw;top:16vh;bottom:14vh;display:flex;align-items:center;justify-content:center;z-index:2;pointer-events:none}
+  #word{width:100%;max-height:100%;text-align:center;font-weight:900;line-height:1.02;letter-spacing:-.01em;
+        overflow:hidden;overflow-wrap:break-word;hyphens:auto;text-shadow:0 4px 0 #0003}
+  #wordbox.pop #word{animation:pop .25s ease-out}
+  @keyframes pop{from{transform:scale(.7);opacity:0}to{transform:scale(1);opacity:1}}
+  .overlay{position:absolute;inset:0;z-index:5;display:none;align-items:center;justify-content:center;flex-direction:column;text-align:center}
+  .overlay.show{display:flex}
+  #fb.good{background:var(--good)}
+  #fb.bad{background:var(--bad)}
+  #fb .t{font-size:clamp(48px,16vmin,140px);font-weight:900}
+  #fb .w{font-size:clamp(16px,4vmin,30px);opacity:.9;font-weight:700;margin-top:6px}
+  #cd{background:var(--deck)}
+  #cd .t{font-size:clamp(28px,6vmin,48px);font-weight:800;opacity:.9}
+  #cd .n{font-size:clamp(90px,34vmin,260px);font-weight:900;line-height:1}
+  #cd .hint{font-size:clamp(14px,3vmin,20px);opacity:.85;max-width:80vw;margin-top:8px}
+  #timesup{background:#111}
+  #timesup .t{font-size:clamp(50px,16vmin,140px);font-weight:900;color:var(--accent)}
+  #pausebox{background:#000c;gap:12px}
+  #pausebox h3{font-size:34px;margin:0 0 8px}
+  #pausebox button{min-width:220px}
+  .mode{position:absolute;bottom:calc(14px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);z-index:3;
+        font-size:12px;font-weight:700;background:#0004;padding:5px 10px;border-radius:999px;opacity:.8;white-space:nowrap}
+
+  /* ---------- RESULTS ---------- */
+  #results{padding:calc(20px + env(safe-area-inset-top)) 18px 40px;max-width:640px;margin:0 auto;text-align:center}
+  .score{font-size:110px;font-weight:900;line-height:1;color:var(--accent);margin-top:10px}
+  .verdict{font-size:22px;font-weight:800;margin:6px 0 4px}
+  .stat{color:var(--muted);margin-bottom:18px}
+  .list{background:var(--panel);border-radius:var(--radius);padding:8px;text-align:left;margin-bottom:18px}
+  .list div{display:flex;justify-content:space-between;align-items:center;padding:10px 12px;border-radius:10px;font-weight:700}
+  .list div+div{border-top:1px solid #2f2a45}
+  .list .ok{color:#86efac}.list .no{color:#fdba74}.list .to{color:var(--muted)}
+  .btns{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .btns .go{grid-column:1/-1}
+
+  /* ---------- MODALS ---------- */
+  .modal{position:fixed;inset:0;background:#000a;z-index:50;display:none;align-items:center;justify-content:center;padding:16px}
+  .modal.show{display:flex}
+  .sheet{background:var(--panel);border-radius:22px;padding:20px;width:100%;max-width:520px;max-height:90vh;overflow:auto}
+  .sheet h3{margin:0 0 6px;font-size:22px}
+  .sheet p{color:var(--muted);margin:0 0 12px}
+  .sheet label{display:block;font-weight:700;font-size:13px;color:var(--muted);margin:12px 0 6px}
+  .sheet input,.sheet textarea{width:100%;background:var(--bg);border:1px solid #3a3552;color:var(--text);border-radius:12px;padding:10px 12px;outline:none;font-size:15px}
+  .sheet textarea{min-height:180px;resize:vertical}
+  .sheet .actions{display:flex;gap:10px;justify-content:flex-end;margin-top:16px;flex-wrap:wrap}
+  .sheet ul{padding-left:20px;color:var(--muted);line-height:1.6}
+  .sheet ul b{color:var(--text)}
+  .toast{position:fixed;left:50%;bottom:calc(90px + env(safe-area-inset-bottom));transform:translateX(-50%);background:#fff;color:#111;
+         padding:10px 16px;border-radius:999px;font-weight:800;z-index:100;opacity:0;transition:.25s;pointer-events:none}
+  .toast.show{opacity:1}
+</style>
+</head>
+<body>
+
+<!-- ================= HOME ================= -->
+<section id="home" class="screen active">
+  <div class="top">
+    <div>
+      <h1 class="logo">Tilt<span>!</span></h1>
+      <p class="tag">Phone on your forehead. Friends shout clues. Tilt down if you got it, up to pass.</p>
+    </div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap">
+      <button class="pill-btn" id="helpBtn">❓ How to play</button>
+      <button class="pill-btn" id="mixBtn">🎲 Mix decks</button>
+      <button class="pill-btn primary" id="newDeckBtn">＋ Make a deck</button>
+    </div>
+  </div>
+
+  <div class="bar">
+    <input class="search" id="search" type="search" placeholder="Search decks… (cricket, anime, art)" autocomplete="off">
+    <span class="lbl">Timer</span>
+    <div class="seg" id="timeSeg">
+      <button data-t="30">30s</button><button data-t="60">60s</button><button data-t="90">90s</button><button data-t="120">2m</button>
+    </div>
+    <button class="toggle" id="soundTg"><span class="dot"></span>Sound</button>
+    <button class="toggle" id="tiltTg"><span class="dot"></span>Tilt</button>
+  </div>
+
+  <div id="decks"></div>
+
+  <div class="hof" id="hof"></div>
+  <footer>Made for game night. Works best on a phone, added to your home screen.</footer>
+</section>
+
+<div id="mixbar" class="hidden">
+  <span class="info" id="mixInfo">Pick decks</span>
+  <button class="pill-btn" id="mixCancel">Cancel</button>
+  <button class="pill-btn primary" id="mixGo">Play mix</button>
+</div>
+
+<!-- ================= READY ================= -->
+<section id="ready" class="screen">
+  <div class="big" id="rEmoji">🎬</div>
+  <h2 id="rName">Deck</h2>
+  <p class="sub" id="rSub">60 words · 60 seconds</p>
+
+  <div class="rotate-hint">↻ Turn your phone sideways (landscape) for big text. If it won't rotate, switch off rotation lock.</div>
+
+  <div class="howcard">
+    <div class="row"><div class="ico">🤳</div><div><b>Hold the phone on your forehead</b><br><small>Sideways, screen facing your friends.</small></div></div>
+    <div class="row"><div class="ico">⬇️</div><div><b>Tilt DOWN = Correct</b><br><small>or tap the right half of the screen</small></div></div>
+    <div class="row"><div class="ico">⬆️</div><div><b>Tilt UP = Pass</b><br><small>or tap the left half of the screen</small></div></div>
+  </div>
+
+  <input class="name-in" id="playerName" maxlength="20" placeholder="Who's guessing? (name)">
+  <button class="go" id="startBtn">Start ▶</button>
+  <br><button class="link" id="backBtn">← Back to decks</button>
+</section>
+
+<!-- ================= PLAY ================= -->
+<section id="play" class="screen">
+  <div class="hud">
+    <button class="pause" id="pauseBtn" aria-label="Pause">❚❚</button>
+    <div class="chip" id="timer">60</div>
+    <div class="chip" id="scoreChip">0 ✓</div>
+  </div>
+  <button class="zone l" id="zoneL" aria-label="Pass">⬆ PASS</button>
+  <button class="zone r" id="zoneR" aria-label="Correct">CORRECT ⬇</button>
+  <div id="wordbox"><div id="word"></div></div>
+  <div class="mode" id="modeTag">Tap mode</div>
+
+  <div class="overlay" id="cd"><div class="t">Get ready!</div><div class="n" id="cdN">3</div><div class="hint">Put the phone on your forehead</div></div>
+  <div class="overlay" id="fb"><div class="t" id="fbT">CORRECT!</div><div class="w" id="fbW"></div></div>
+  <div class="overlay" id="timesup"><div class="t">TIME'S UP!</div></div>
+  <div class="overlay" id="pausebox">
+    <h3>Paused</h3>
+    <button class="go" id="resumeBtn">Resume</button>
+    <button class="pill-btn" id="endBtn">End round</button>
+    <button class="pill-btn" id="quitBtn">Quit to decks</button>
+  </div>
+</section>
+
+<!-- ================= RESULTS ================= -->
+<section id="results" class="screen">
+  <div class="lbl" id="resDeck">Deck</div>
+  <div class="score" id="resScore">0</div>
+  <div class="verdict" id="resVerdict">Nice!</div>
+  <div class="stat" id="resStat"></div>
+  <div class="list" id="resList"></div>
+  <div class="btns">
+    <button class="go" id="againBtn">Next player ▶</button>
+    <button class="pill-btn" id="shareBtn">📤 Share score</button>
+    <button class="pill-btn" id="changeBtn">Change deck</button>
+  </div>
+</section>
+
+<!-- ================= MODALS ================= -->
+<div class="modal" id="editor">
+  <div class="sheet">
+    <h3 id="edTitle">Make your own deck</h3>
+    <p>Inside jokes, your friends' names, your office, your college — anything goes.</p>
+    <label for="edName">Deck name</label>
+    <input id="edName" maxlength="40" placeholder="e.g. Our College Gang">
+    <label for="edEmoji">Emoji</label>
+    <input id="edEmoji" maxlength="4" placeholder="🎉">
+    <label for="edWords">Words — one per line (or comma separated)</label>
+    <textarea id="edWords" placeholder="Maggi at 3am&#10;Canteen samosa&#10;Proxy attendance"></textarea>
+    <div class="actions">
+      <button class="pill-btn" id="edDelete">🗑 Delete</button>
+      <button class="pill-btn" id="edCancel">Cancel</button>
+      <button class="pill-btn primary" id="edSave">Save deck</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal" id="importer">
+  <div class="sheet">
+    <h3>A friend shared a deck!</h3>
+    <p id="imInfo"></p>
+    <div class="actions">
+      <button class="pill-btn" id="imNo">No thanks</button>
+      <button class="pill-btn primary" id="imYes">Add deck</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal" id="help">
+  <div class="sheet">
+    <h3>How to play</h3>
+    <ul>
+      <li>Pick a deck and a timer. The <b>guesser</b> holds the phone sideways on their forehead, screen facing out.</li>
+      <li>Everyone else gives clues — talk, act, sing, hum. No saying the word itself!</li>
+      <li><b>Tilt the phone down</b> (nod) when you guess right. <b>Tilt it up</b> to skip.</li>
+      <li>No tilt sensor (or on a laptop)? <b>Tap right</b> = correct, <b>tap left</b> = pass. Keyboard: → / ↓ = correct, ← / ↑ = pass, Space = pause.</li>
+      <li>Pass the phone to the next player and compare scores in the Hall of Fame.</li>
+      <li><b>Mix decks</b> to combine categories, or <b>make your own</b> and share the link with friends.</li>
+    </ul>
+    <p>iPhone tip: tap “Allow” when asked for motion access. Tilt only works over https (GitHub Pages is fine).</p>
+    <div class="actions"><button class="pill-btn primary" id="helpClose">Got it</button></div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script src="decks.js"></script>
+<script>
+(() => {
+  "use strict";
+  const $ = s => document.querySelector(s);
+  const D2R = Math.PI / 180;
+
+  /* ---------- storage (safe) ---------- */
+  const store = {
+    get(k, d) { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch (e) { return d; } },
+    set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+  };
+  const settings = Object.assign({ time: 60, sound: true, tilt: true, name: "" }, store.get("tilt.settings", {}));
+  const saveSettings = () => store.set("tilt.settings", settings);
+  let custom = store.get("tilt.custom", []);
+  let scores = store.get("tilt.scores", []);
+
+  /* ---------- decks ---------- */
+  const splitWords = s => [...new Set(String(s).split(/\n|\||,/).map(w => w.trim()).filter(Boolean))];
+  const BUILTIN = (window.DECKS || []).map(d => ({ ...d, words: splitWords(d.words) }));
+  const allDecks = () => [
+    ...BUILTIN,
+    ...custom.map(d => ({ ...d, group: "My Decks", color: d.color || "#475569", custom: true }))
+  ];
+  const findDeck = id => allDecks().find(d => d.id === id);
+
+  /* ---------- toast ---------- */
+  let toastT;
+  function toast(msg) {
+    const t = $("#toast"); t.textContent = msg; t.classList.add("show");
+    clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove("show"), 2000);
+  }
+
+  /* ---------- screens ---------- */
+  function show(id) {
+    document.querySelectorAll(".screen").forEach(s => s.classList.toggle("active", s.id === id));
+    $("#mixbar").classList.toggle("hidden", !(id === "home" && mixMode));
+    window.scrollTo(0, 0);
+  }
+
+  /* ---------- HOME RENDER ---------- */
+  let mixMode = false;
+  const mixSel = new Set();
+
+  function bestFor(deckName) {
+    const s = scores.filter(x => x.deck === deckName);
+    return s.length ? Math.max(...s.map(x => x.score)) : null;
+  }
+
+  function deckCard(d) {
+    const b = document.createElement("button");
+    b.className = "deck" + (mixSel.has(d.id) ? " sel" : "");
+    b.style.setProperty("--c", d.color || "#7c3aed");
+    const best = bestFor(d.name);
+    b.innerHTML = `<div class="em"></div><div><div class="nm"></div><div class="ct"></div></div>`;
+    b.querySelector(".em").textContent = d.emoji || "🎲";
+    b.querySelector(".nm").textContent = d.name;
+    b.querySelector(".ct").textContent = d.words.length + " words";
+    if (best !== null && !mixMode) {
+      const bb = document.createElement("div"); bb.className = "best"; bb.textContent = "🏆 " + best; b.appendChild(bb);
+    }
+    if (d.custom && !mixMode) {
+      const tools = document.createElement("div"); tools.className = "tools";
+      tools.innerHTML = `<span data-a="edit">✏️ Edit</span><span data-a="share">🔗 Share</span>`;
+      b.querySelector("div:nth-child(2)").appendChild(tools);
+    }
+    b.addEventListener("click", e => {
+      const a = e.target.dataset && e.target.dataset.a;
+      if (a === "edit") { e.stopPropagation(); openEditor(d); return; }
+      if (a === "share") { e.stopPropagation(); shareDeck(d); return; }
+      if (mixMode) {
+        mixSel.has(d.id) ? mixSel.delete(d.id) : mixSel.add(d.id);
+        b.classList.toggle("sel"); updateMixBar(); return;
+      }
+      openReady({ id: d.id, name: d.name, emoji: d.emoji, color: d.color, words: d.words });
+    });
+    return b;
+  }
+
+  function renderHome() {
+    const q = $("#search").value.trim().toLowerCase();
+    const wrap = $("#decks"); wrap.innerHTML = "";
+    const decks = allDecks().filter(d => !q ||
+      d.name.toLowerCase().includes(q) || (d.group || "").toLowerCase().includes(q) ||
+      d.words.some(w => w.toLowerCase().includes(q)));
+    const groups = ["My Decks", ...(window.DECK_GROUPS || [])];
+    decks.forEach(d => { if (!groups.includes(d.group)) groups.push(d.group); });
+
+    if (!q && !mixMode) {
+      const h = document.createElement("h2"); h.className = "group"; h.textContent = "Quick play"; wrap.appendChild(h);
+      const g = document.createElement("div"); g.className = "grid";
+      const all = BUILTIN.concat(custom.map(d => ({ ...d })));
+      g.appendChild(deckCard({ id: "__all", name: "Everything!", emoji: "🌈", color: "#334155",
+        words: [...new Set(all.flatMap(d => d.words))] }));
+      const add = document.createElement("button"); add.className = "deck add";
+      add.innerHTML = `<div class="em">＋</div><div class="nm">Make your own deck</div>`;
+      add.onclick = () => openEditor(null);
+      g.appendChild(add);
+      wrap.appendChild(g);
+    }
+
+    let shown = 0;
+    groups.forEach(gname => {
+      const ds = decks.filter(d => d.group === gname);
+      if (!ds.length) return;
+      const h = document.createElement("h2"); h.className = "group"; h.textContent = gname; wrap.appendChild(h);
+      const g = document.createElement("div"); g.className = "grid";
+      ds.forEach(d => g.appendChild(deckCard(d)));
+      wrap.appendChild(g); shown += ds.length;
+    });
+    if (!shown) wrap.innerHTML += `<div class="empty">No decks match “${escapeHtml(q)}”. Make your own!</div>`;
+    renderHof($("#hof"));
+  }
+
+  function renderHof(el) {
+    if (!scores.length) { el.innerHTML = `<h3>🏆 Hall of Fame</h3><p style="color:var(--muted);margin:0">Play a round to get on the board.</p>`; return; }
+    const top = [...scores].sort((a, b) => b.score - a.score).slice(0, 10);
+    el.innerHTML = `<h3>🏆 Hall of Fame</h3><ol></ol>
+      <div style="text-align:right;margin-top:8px"><button class="pill-btn" id="clearHof">Clear</button></div>`;
+    const ol = el.querySelector("ol");
+    top.forEach(s => {
+      const li = document.createElement("li");
+      li.innerHTML = `<b></b> — <span></span>`;
+      li.querySelector("b").textContent = `${s.name}: ${s.score}`;
+      li.querySelector("span").textContent = `${s.deck} · ${s.time}s`;
+      ol.appendChild(li);
+    });
+    el.querySelector("#clearHof").onclick = () => {
+      if (confirmTwice(el.querySelector("#clearHof"))) { scores = []; store.set("tilt.scores", scores); renderHome(); }
+    };
+  }
+  // two-tap confirm without blocking dialogs
+  function confirmTwice(btn) {
+    if (btn.dataset.armed) return true;
+    btn.dataset.armed = 1; btn.textContent = "Tap again to clear";
+    setTimeout(() => { delete btn.dataset.armed; btn.textContent = "Clear"; }, 2500);
+    return false;
+  }
+  const escapeHtml = s => s.replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+
+  /* ---------- settings controls ---------- */
+  function syncControls() {
+    document.querySelectorAll("#timeSeg button").forEach(b => b.classList.toggle("on", +b.dataset.t === settings.time));
+    $("#soundTg").classList.toggle("on", settings.sound);
+    $("#tiltTg").classList.toggle("on", settings.tilt);
+  }
+  $("#timeSeg").addEventListener("click", e => {
+    const t = e.target.dataset.t; if (!t) return;
+    settings.time = +t; saveSettings(); syncControls();
+  });
+  $("#soundTg").onclick = () => { settings.sound = !settings.sound; saveSettings(); syncControls(); };
+  $("#tiltTg").onclick = () => { settings.tilt = !settings.tilt; saveSettings(); syncControls(); };
+  $("#search").addEventListener("input", renderHome);
+
+  /* ---------- mix mode ---------- */
+  function updateMixBar() {
+    const n = mixSel.size;
+    const words = new Set(); mixSel.forEach(id => (findDeck(id) || { words: [] }).words.forEach(w => words.add(w)));
+    $("#mixInfo").textContent = n ? `${n} decks · ${words.size} words` : "Tap decks to combine";
+    $("#mixGo").disabled = n < 1; $("#mixGo").style.opacity = n ? 1 : .5;
+  }
+  $("#mixBtn").onclick = () => { mixMode = true; mixSel.clear(); $("#mixbar").classList.remove("hidden"); updateMixBar(); renderHome(); };
+  $("#mixCancel").onclick = () => { mixMode = false; mixSel.clear(); $("#mixbar").classList.add("hidden"); renderHome(); };
+  $("#mixGo").onclick = () => {
+    if (!mixSel.size) return;
+    const ds = [...mixSel].map(findDeck).filter(Boolean);
+    const words = [...new Set(ds.flatMap(d => d.words))];
+    const id = "mix:" + [...mixSel].sort().join("+");
+    const name = ds.length === 1 ? ds[0].name : "Mix: " + ds.map(d => d.emoji).join("");
+    mixMode = false; mixSel.clear(); $("#mixbar").classList.add("hidden");
+    openReady({ id, name, emoji: "🎲", color: "#334155", words });
+    renderHome();
+  };
+
+  /* ---------- custom deck editor ---------- */
+  let editing = null;
+  function openEditor(d) {
+    editing = d;
+    $("#edTitle").textContent = d ? "Edit deck" : "Make your own deck";
+    $("#edName").value = d ? d.name : "";
+    $("#edEmoji").value = d ? d.emoji : "";
+    $("#edWords").value = d ? d.words.join("\n") : "";
+    $("#edDelete").classList.toggle("hidden", !d);
+    $("#editor").classList.add("show");
+    setTimeout(() => $("#edName").focus(), 50);
+  }
+  $("#edCancel").onclick = () => $("#editor").classList.remove("show");
+  $("#edSave").onclick = () => {
+    const name = $("#edName").value.trim() || "My Deck";
+    const words = splitWords($("#edWords").value);
+    if (words.length < 3) { toast("Add at least 3 words"); return; }
+    const emoji = $("#edEmoji").value.trim() || "🎉";
+    if (editing) {
+      const d = custom.find(x => x.id === editing.id); Object.assign(d, { name, emoji, words });
+    } else {
+      custom.push({ id: "c" + Date.now().toString(36), name, emoji, words, color: pickColor() });
+    }
+    store.set("tilt.custom", custom);
+    $("#editor").classList.remove("show"); renderHome(); toast("Deck saved ✓");
+  };
+  $("#edDelete").onclick = () => {
+    const btn = $("#edDelete");
+    if (!btn.dataset.armed) { btn.dataset.armed = 1; btn.textContent = "Tap again to delete";
+      setTimeout(() => { delete btn.dataset.armed; btn.textContent = "🗑 Delete"; }, 2500); return; }
+    custom = custom.filter(x => x.id !== editing.id); store.set("tilt.custom", custom);
+    $("#editor").classList.remove("show"); renderHome(); toast("Deck deleted");
+  };
+  const palette = ["#475569", "#0f766e", "#9d174d", "#1d4ed8", "#a16207", "#6d28d9", "#be123c", "#047857"];
+  const pickColor = () => palette[custom.length % palette.length];
+  $("#newDeckBtn").onclick = () => openEditor(null);
+
+  /* ---------- share / import custom decks via link ---------- */
+  const b64e = s => btoa(unescape(encodeURIComponent(s))).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+  const b64d = s => decodeURIComponent(escape(atob(s.replace(/-/g, "+").replace(/_/g, "/"))));
+  async function copyText(text) {
+    try { await navigator.clipboard.writeText(text); return true; } catch (e) {
+      const ta = document.createElement("textarea"); ta.value = text; document.body.appendChild(ta); ta.select();
+      let ok = false; try { ok = document.execCommand("copy"); } catch (e2) {} ta.remove(); return ok;
+    }
+  }
+  async function shareDeck(d) {
+    const url = location.origin + location.pathname + "#deck=" + b64e(JSON.stringify({ n: d.name, e: d.emoji, w: d.words }));
+    if (navigator.share) { try { await navigator.share({ title: "Tilt! deck: " + d.name, url }); return; } catch (e) {} }
+    toast((await copyText(url)) ? "Link copied — send it to your friends!" : "Couldn't copy the link");
+  }
+  let pendingImport = null;
+  function checkImport() {
+    const m = location.hash.match(/deck=([^&]+)/);
+    if (!m) return;
+    try {
+      const o = JSON.parse(b64d(m[1]));
+      const words = splitWords((o.w || []).join("\n")).slice(0, 1000);
+      if (!words.length) throw 0;
+      pendingImport = { name: String(o.n || "Shared deck").slice(0, 40), emoji: String(o.e || "🎁").slice(0, 4), words };
+      $("#imInfo").textContent = `“${pendingImport.name}” ${pendingImport.emoji} — ${words.length} words.`;
+      $("#importer").classList.add("show");
+    } catch (e) { toast("That shared deck link looks broken"); }
+    history.replaceState(null, "", location.pathname + location.search);
+  }
+  $("#imNo").onclick = () => $("#importer").classList.remove("show");
+  $("#imYes").onclick = () => {
+    if (pendingImport) {
+      custom.push({ id: "c" + Date.now().toString(36), ...pendingImport, color: pickColor() });
+      store.set("tilt.custom", custom); renderHome(); toast("Deck added ✓");
+    }
+    $("#importer").classList.remove("show");
+  };
+
+  /* ---------- help ---------- */
+  $("#helpBtn").onclick = () => $("#help").classList.add("show");
+  $("#helpClose").onclick = () => $("#help").classList.remove("show");
+  document.querySelectorAll(".modal").forEach(m => m.addEventListener("click", e => { if (e.target === m) m.classList.remove("show"); }));
+
+  /* ---------- READY ---------- */
+  let deck = null;
+  function openReady(d) {
+    deck = d;
+    $("#rEmoji").textContent = d.emoji || "🎲";
+    $("#rName").textContent = d.name;
+    $("#rSub").textContent = `${d.words.length} words · ${settings.time} seconds`;
+    $("#playerName").value = settings.name || "";
+    document.documentElement.style.setProperty("--deck", d.color || "#7c3aed");
+    show("ready");
+  }
+  $("#backBtn").onclick = () => { show("home"); renderHome(); };
+  $("#startBtn").onclick = startFlow;
+
+  /* ---------- word picking: no repeats until the deck runs out ---------- */
+  const used = {}; // per deck id, this session
+  function drawWord() {
+    const u = used[deck.id] || (used[deck.id] = new Set());
+    let pool = deck.words.filter(w => !u.has(w));
+    if (!pool.length) { u.clear(); pool = deck.words.slice(); }
+    const w = pool[Math.floor(Math.random() * pool.length)];
+    u.add(w); return w;
+  }
+
+  /* ---------- sound + haptics ---------- */
+  let ac = null;
+  function audio() {
+    if (!ac) { try { ac = new (window.AudioContext || window.webkitAudioContext)(); } catch (e) {} }
+    if (ac && ac.state === "suspended") ac.resume();
+    return ac;
+  }
+  function tone(freq, dur = .12, type = "sine", vol = .25, when = 0) {
+    if (!settings.sound) return; const a = audio(); if (!a) return;
+    const o = a.createOscillator(), g = a.createGain(), t = a.currentTime + when;
+    o.type = type; o.frequency.setValueAtTime(freq, t);
+    g.gain.setValueAtTime(vol, t); g.gain.exponentialRampToValueAtTime(.001, t + dur);
+    o.connect(g).connect(a.destination); o.start(t); o.stop(t + dur + .02);
+  }
+  const sfx = {
+    tick: () => tone(880, .08, "square", .12),
+    go: () => tone(1320, .25, "square", .18),
+    good: () => { tone(660, .1, "triangle", .3); tone(990, .18, "triangle", .3, .09); },
+    bad: () => tone(180, .25, "sawtooth", .18),
+    warn: () => tone(1000, .05, "square", .1),
+    end: () => { tone(784, .15, "square", .2); tone(523, .15, "square", .2, .15); tone(330, .4, "square", .2, .3); }
+  };
+  const buzz = p => { try { navigator.vibrate && navigator.vibrate(p); } catch (e) {} };
+
+  /* ---------- device helpers ---------- */
+  let wakeLock = null;
+  async function keepAwake() { try { if ("wakeLock" in navigator) wakeLock = await navigator.wakeLock.request("screen"); } catch (e) {} }
+  function releaseAwake() { try { wakeLock && wakeLock.release(); } catch (e) {} wakeLock = null; }
+  async function goFullscreen() {
+    const el = document.documentElement;
+    try { if (el.requestFullscreen && !document.fullscreenElement) await el.requestFullscreen({ navigationUI: "hide" }); } catch (e) {}
+    try { screen.orientation && screen.orientation.lock && await screen.orientation.lock("landscape"); } catch (e) {}
+  }
+  function exitFullscreen() { try { document.fullscreenElement && document.exitFullscreen(); } catch (e) {} }
+
+  async function askMotion() {
+    // iOS 13+ needs an explicit permission prompt from a tap
+    try {
+      if (typeof DeviceOrientationEvent !== "undefined" && typeof DeviceOrientationEvent.requestPermission === "function") {
+        const r = await DeviceOrientationEvent.requestPermission();
+        return r === "granted";
+      }
+    } catch (e) { return false; }
+    return true;
+  }
+
+  /* ---------- TILT DETECTION ----------
+     z = cos(beta)·cos(gamma) is the "screen facing up" component of gravity.
+     Phone upright on forehead → z ≈ 0. Screen faces floor (nod down) → z < 0 → CORRECT.
+     Screen faces ceiling (tilt up) → z > 0 → PASS. Must return to neutral to re-arm. */
+  let sensorSeen = false, armed = false;
+  const TRIGGER = 0.55, NEUTRAL = 0.3;
+  window.addEventListener("deviceorientation", e => {
+    if (e.beta == null || e.gamma == null) return;
+    if (!sensorSeen) { sensorSeen = true; updateModeTag(); }
+    if (!settings.tilt || !round || round.state !== "playing" || round.locked) return;
+    const z = Math.cos(e.beta * D2R) * Math.cos(e.gamma * D2R);
+    if (!armed) { if (Math.abs(z) < NEUTRAL) armed = true; return; }
+    if (z < -TRIGGER) answer(true);
+    else if (z > TRIGGER) answer(false);
+  });
+  function updateModeTag() {
+    $("#modeTag").textContent = settings.tilt && sensorSeen ? "Tilt mode · or tap left / right" : "Tap mode · left = pass, right = correct";
+  }
+
+  /* ---------- ROUND ---------- */
+  let round = null, tickT = null;
+
+  async function startFlow() {
+    settings.name = $("#playerName").value.trim(); saveSettings();
+    audio(); // unlock audio on the tap
+    if (settings.tilt) await askMotion();
+    goFullscreen(); keepAwake();
+    round = { state: "countdown", results: [], score: 0, left: settings.time * 1000, word: null, locked: false, endAt: 0 };
+    armed = false;
+    show("play"); updateModeTag();
+    $("#word").textContent = ""; $("#scoreChip").textContent = "0 ✓";
+    $("#timer").textContent = settings.time; $("#timer").classList.remove("low");
+    ["#fb", "#timesup", "#pausebox"].forEach(s => $(s).classList.remove("show"));
+    $("#cd").classList.add("show");
+    let n = 3; $("#cdN").textContent = n; sfx.tick();
+    const iv = setInterval(() => {
+      if (!round) { clearInterval(iv); return; }
+      n--;
+      if (n > 0) { $("#cdN").textContent = n; sfx.tick(); buzz(30); }
+      else { clearInterval(iv); $("#cd").classList.remove("show"); sfx.go(); buzz(80); beginPlay(); }
+    }, 1000);
+  }
+
+  function beginPlay() {
+    round.state = "playing"; round.endAt = performance.now() + round.left;
+    nextWord();
+    clearInterval(tickT); tickT = setInterval(tick, 100);
+  }
+
+  let lastSec = null;
+  function tick() {
+    if (!round || round.state !== "playing") return;
+    round.left = Math.max(0, round.endAt - performance.now());
+    const sec = Math.ceil(round.left / 1000);
+    $("#timer").textContent = sec;
+    $("#timer").classList.toggle("low", sec <= 10);
+    if (sec !== lastSec && sec <= 5 && sec > 0) { sfx.warn(); }
+    lastSec = sec;
+    if (round.left <= 0) finish();
+  }
+
+  function nextWord() {
+    round.word = drawWord();
+    const w = $("#word"); w.textContent = round.word;
+    const box = $("#wordbox"); box.classList.remove("pop"); void box.offsetWidth; box.classList.add("pop");
+    fitWord();
+    round.locked = false; armed = false;
+  }
+
+  function fitWord() {
+    const w = $("#word"), box = $("#wordbox");
+    let size = Math.min(box.clientWidth / Math.max(4, Math.min(round && round.word ? round.word.length : 6, 12)) * 1.6, box.clientHeight * 0.8, 220);
+    w.style.fontSize = size + "px";
+    let guard = 0;
+    while ((w.scrollWidth > box.clientWidth || w.scrollHeight > box.clientHeight) && size > 18 && guard++ < 80) {
+      size -= 4; w.style.fontSize = size + "px";
+    }
+  }
+  window.addEventListener("resize", () => { if (round && round.word) fitWord(); });
+
+  function answer(correct) {
+    if (!round || round.state !== "playing" || round.locked) return;
+    round.locked = true; armed = false;
+    round.results.push({ word: round.word, ok: correct });
+    if (correct) round.score++;
+    $("#scoreChip").textContent = round.score + " ✓";
+    const fb = $("#fb");
+    fb.className = "overlay show " + (correct ? "good" : "bad");
+    $("#fbT").textContent = correct ? "CORRECT!" : "PASS";
+    $("#fbW").textContent = round.word;
+    correct ? (sfx.good(), buzz(60)) : (sfx.bad(), buzz([40, 40, 40]));
+    setTimeout(() => {
+      fb.className = "overlay";
+      if (round && round.state === "playing") nextWord();
+    }, 700);
+  }
+
+  function pause() {
+    if (!round || round.state !== "playing") return;
+    round.state = "paused"; round.left = Math.max(0, round.endAt - performance.now());
+    $("#pausebox").classList.add("show");
+  }
+  function resume() {
+    if (!round || round.state !== "paused") return;
+    $("#pausebox").classList.remove("show");
+    round.state = "playing"; round.endAt = performance.now() + round.left; armed = false;
+  }
+
+  function finish() {
+    if (!round || round.state === "done") return;
+    const wasMid = round.word && !round.results.some(r => r.word === round.word);
+    if (wasMid) round.results.push({ word: round.word, ok: null });
+    round.state = "done"; clearInterval(tickT);
+    $("#fb").className = "overlay"; $("#pausebox").classList.remove("show");
+    $("#timesup").classList.add("show"); sfx.end(); buzz([200, 80, 200]);
+    setTimeout(showResults, 1500);
+  }
+
+  function quit() {
+    clearInterval(tickT); round = null; releaseAwake(); exitFullscreen();
+    show("home"); renderHome();
+  }
+
+  $("#zoneR").addEventListener("pointerdown", e => { e.preventDefault(); answer(true); });
+  $("#zoneL").addEventListener("pointerdown", e => { e.preventDefault(); answer(false); });
+  $("#pauseBtn").addEventListener("pointerdown", e => { e.preventDefault(); e.stopPropagation(); pause(); });
+  $("#resumeBtn").onclick = resume;
+  $("#endBtn").onclick = () => { if (round) { round.state = "playing"; finish(); } };
+  $("#quitBtn").onclick = quit;
+
+  document.addEventListener("keydown", e => {
+    if (!round || !$("#play").classList.contains("active")) return;
+    if (["ArrowRight", "ArrowDown", "Enter"].includes(e.key)) { e.preventDefault(); answer(true); }
+    else if (["ArrowLeft", "ArrowUp", "Backspace"].includes(e.key)) { e.preventDefault(); answer(false); }
+    else if (e.key === " " || e.key === "Escape") { e.preventDefault(); round.state === "paused" ? resume() : pause(); }
+  });
+  document.addEventListener("visibilitychange", () => { if (document.hidden) pause(); });
+
+  /* ---------- RESULTS ---------- */
+  function verdict(s, t) {
+    const r = s / (t / 60);
+    if (r >= 14) return "🤯 Absolute genius!";
+    if (r >= 10) return "🔥 On fire!";
+    if (r >= 7) return "😎 Nicely done!";
+    if (r >= 4) return "🙂 Not bad!";
+    if (r >= 1) return "😅 Warming up…";
+    return "🫠 The clue-givers owe you an apology";
+  }
+  function showResults() {
+    releaseAwake(); exitFullscreen();
+    const r = round; if (!r) return;
+    const name = settings.name || "Player";
+    scores.push({ name, deck: deck.name, score: r.score, time: settings.time, at: Date.now() });
+    scores = scores.slice(-200); store.set("tilt.scores", scores);
+
+    $("#resDeck").textContent = `${deck.emoji || ""} ${deck.name} · ${name}`;
+    $("#resScore").textContent = r.score;
+    $("#resVerdict").textContent = verdict(r.score, settings.time);
+    const passed = r.results.filter(x => x.ok === false).length;
+    $("#resStat").textContent = `${r.score} correct · ${passed} passed · ${settings.time}s round`;
+    const list = $("#resList"); list.innerHTML = "";
+    if (!r.results.length) list.innerHTML = `<div class="to">No words this round</div>`;
+    r.results.forEach(x => {
+      const row = document.createElement("div");
+      row.className = x.ok ? "ok" : x.ok === false ? "no" : "to";
+      row.innerHTML = "<span></span><span></span>";
+      row.children[0].textContent = x.word;
+      row.children[1].textContent = x.ok ? "✓" : x.ok === false ? "✗" : "⏱";
+      list.appendChild(row);
+    });
+    round = null;
+    show("results");
+  }
+  $("#againBtn").onclick = () => { $("#playerName").value = ""; settings.name = ""; openReady(deck); setTimeout(() => $("#playerName").focus(), 50); };
+  $("#changeBtn").onclick = () => { show("home"); renderHome(); };
+  $("#shareBtn").onclick = async () => {
+    const last = scores[scores.length - 1];
+    const text = `I got ${last.score} in ${last.time}s on the “${last.deck}” deck in Tilt! 🤔 Can you beat it?`;
+    const url = location.origin + location.pathname;
+    if (navigator.share) { try { await navigator.share({ title: "Tilt!", text, url }); return; } catch (e) {} }
+    toast((await copyText(text + " " + url)) ? "Copied to clipboard!" : "Couldn't copy");
+  };
+
+  /* ---------- boot ---------- */
+  syncControls(); renderHome(); checkImport();
+  window.addEventListener("hashchange", checkImport);
+})();
+</script>
+</body>
+</html>
