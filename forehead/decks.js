@@ -6,9 +6,151 @@
    "group" decides which section the deck appears in.
    ========================================================= */
 
-window.DECK_GROUPS = ["Movies & TV", "Music", "Sports", "People", "Arts & Books", "History & Myth", "World & Nature", "Food & Drink", "Brands & Tech", "Knowledge", "Party Classics"];
+window.DECK_GROUPS = ["ESSEC", "Movies & TV", "Music", "Sports", "People", "Arts & Books", "History & Myth", "World & Nature", "Food & Drink", "Brands & Tech", "Knowledge", "Party Classics"];
 
 window.DECKS = [
+
+    { id: "essec-finance", name: "ESSEC Finance Faculty", group: "People",
+    words: "Patrick Akey|Laurent Bach|Michel Baroni|Romain Boulland|Véronique Buisson|Laurence Daures|Francis Declerck|Jérôme Dugast|Andras Fulop|José-Miguel Gaspar|Elise Gourier|Artashes Karapetyan|Patrice Poncet|Sofia Ramos|Andrea Roncoroni|Victor Saint-Jean|Luciano Somoza|Roméo Tédongap|Miklos Vari|Peng Xu|Vijay Yadav" },
+
+  { id: "essec-ops", name: "ESSEC Operations Faculty", group: "People",
+    words: "Felix Papier|Philippe-Pierre Dornier|Fouad El Ouardighi|Sara Rezaee Vessal|Laurent Alfandari|Claudia Archetti|Diego Delle Donne|Ivana Ljubić|Emiliano Traversi|Jean-Noël Tronc|Xingang Wen|Canberk Ucel" },
+
+  { id: "essec-data", name: "ESSEC Data Analytics Faculty", group: "People",
+    words: "Pierre Alquier|Kamélia Daudel|Guillaume Lecué|Olga Klopp|Marie Kratz|Pierre Jacob|Mikolaj Kasprzak|Mohamed Ndaoud|Roberto Renò|Jeroen Rombouts|Guillaume Chevillon|Anne-Marie Dussaix" },
+
+    /* ---------- KNOWLEDGE ---------- */
+  { id: "philosophers", name: "Philosophers & Ideas", group: "Knowledge",
+    words: "Socrates|Plato|Aristotle|Confucius|Laozi|Sun Tzu|Buddha|Chanakya|Adi Shankaracharya|Epicurus|Diogenes|Pythagoras|Heraclitus|Seneca|Marcus Aurelius|Epictetus|Thomas Aquinas|Machiavelli|René Descartes|Spinoza|John Locke|Thomas Hobbes|David Hume|Rousseau|Voltaire|Immanuel Kant|Hegel|Schopenhauer|Kierkegaard|Nietzsche|Karl Marx|John Stuart Mill|Jeremy Bentham|Wittgenstein|Bertrand Russell|Jean-Paul Sartre|Simone de Beauvoir|Albert Camus|Heidegger|Hannah Arendt|Michel Foucault|Noam Chomsky|John Rawls|Peter Singer|Ayn Rand|Swami Vivekananda|Jiddu Krishnamurti|Rumi|Ibn Khaldun|Avicenna|Stoicism|Existentialism|Nihilism|Utilitarianism|I think therefore I am|Allegory of the Cave|Trolley problem|Free will|Karma|Tabula rasa" },
+
+  { id: "scientists", name: "Famous Scientists", group: "Knowledge",
+    words: "Isaac Newton|Albert Einstein|Galileo Galilei|Marie Curie|Charles Darwin|Nikola Tesla|Thomas Edison|Stephen Hawking|Richard Feynman|Niels Bohr|Max Planck|Werner Heisenberg|Erwin Schrödinger|Michael Faraday|James Clerk Maxwell|Johannes Kepler|Nicolaus Copernicus|Archimedes|Euclid|Gregor Mendel|Louis Pasteur|Alexander Fleming|Rosalind Franklin|Watson and Crick|Dmitri Mendeleev|Alan Turing|Ada Lovelace|Carl Sagan|Jane Goodall|Rachel Carson|Edwin Hubble|Robert Oppenheimer|Enrico Fermi|Alfred Nobel|Antoine Lavoisier|Tim Berners-Lee|Carl Gauss|Leonhard Euler|Emmy Noether|Peter Higgs|Katherine Johnson|Grace Hopper|C. V. Raman|Srinivasa Ramanujan|Homi Bhabha|Vikram Sarabhai|APJ Abdul Kalam|Jagadish Chandra Bose|S. N. Bose|Subrahmanyan Chandrasekhar|Har Gobind Khorana|Aryabhata" },
+
+  { id: "economists", name: "Economists", group: "Knowledge",
+    words: "Adam Smith|David Ricardo|Thomas Malthus|Karl Marx|John Stuart Mill|Alfred Marshall|Léon Walras|Vilfredo Pareto|John Maynard Keynes|Friedrich Hayek|Joseph Schumpeter|Milton Friedman|Paul Samuelson|Kenneth Arrow|John Nash|Gary Becker|Robert Solow|Ronald Coase|Daniel Kahneman|Amos Tversky|Richard Thaler|Robert Shiller|Eugene Fama|Joseph Stiglitz|Paul Krugman|Amartya Sen|Abhijit Banerjee|Esther Duflo|Raghuram Rajan|Manmohan Singh|Kaushik Basu|Jagdish Bhagwati|Thomas Piketty|Ben Bernanke|Janet Yellen|Alan Greenspan|Jerome Powell|Christine Lagarde|Mario Draghi|Harry Markowitz|William Sharpe|Fischer Black|Myron Scholes|Robert Merton|Elinor Ostrom|Claudia Goldin|Daron Acemoglu|Nassim Taleb|Steven Levitt|Hyman Minsky|Irving Fisher|Arthur Laffer" },
+
+  { id: "maths", name: "Maths & Statistics", group: "Knowledge",
+    words: "Pi|Zero|Infinity|Prime number|Fibonacci sequence|Golden ratio|Pythagoras theorem|Euler's number|Imaginary number|Square root|Fraction|Percentage|Algebra|Geometry|Calculus|Derivative|Integral|Matrix|Vector|Probability|Dice roll|Coin toss|Normal distribution|Bell curve|Mean|Median|Mode|Standard deviation|Variance|Correlation|Regression|Outlier|P-value|Sample size|Hypothesis test|Bayes' theorem|Monte Carlo|Random walk|Law of large numbers|Central limit theorem|Pie chart|Bar graph|Scatter plot|Venn diagram|Abacus|Calculator|Triangle|Hexagon|Cube|Pyramid|Sphere|Möbius strip|Fermat's Last Theorem|Times tables|Long division" },
+
+  { id: "space", name: "Space", group: "Knowledge",
+    words: "Sun|Mercury|Venus|Earth|Mars|Jupiter|Saturn|Uranus|Neptune|Pluto|Moon|Black hole|Supernova|Galaxy|Milky Way|Andromeda|Nebula|Comet|Asteroid|Meteor shower|Shooting star|Constellation|Orion|Big Dipper|North Star|Solar eclipse|Lunar eclipse|Full moon|Astronaut|Spacesuit|Rocket launch|Space station|Mars rover|Moon landing|Alien|UFO|Light year|Big Bang|Wormhole|SpaceX|Starship|NASA|ISRO|Hubble|James Webb Telescope|Sputnik|Apollo 11|Neil Armstrong|Yuri Gagarin|Laika the dog|Kalpana Chawla|Sunita Williams|Rakesh Sharma|Chandrayaan|Mangalyaan|Gaganyaan" },
+
+  { id: "body", name: "Human Body", group: "Knowledge",
+    words: "Heart|Brain|Lungs|Liver|Kidney|Stomach|Skeleton|Skull|Spine|Ribcage|Elbow|Knee|Ankle|Wrist|Shoulder|Eyebrow|Eyelash|Nostril|Earlobe|Belly button|Thumb|Pinky finger|Fingernail|Tongue|Teeth|Wisdom tooth|Tonsils|Appendix|Funny bone|Biceps|Six-pack|Blood|Veins|DNA|Hiccups|Sneeze|Yawn|Goosebumps|Heartbeat|Pulse|Dimples|Freckles|Sweat|Tears|Brain freeze|Pins and needles|Cramp|Fever|Headache" },
+
+  /* ---------- HISTORY & PEOPLE ---------- */
+  { id: "leaders", name: "World Leaders", group: "History & Myth",
+    words: "Abraham Lincoln|George Washington|Franklin D. Roosevelt|John F. Kennedy|Ronald Reagan|Bill Clinton|Barack Obama|Donald Trump|Joe Biden|Winston Churchill|Margaret Thatcher|Tony Blair|Charles de Gaulle|Emmanuel Macron|Angela Merkel|Mikhail Gorbachev|Vladimir Putin|Volodymyr Zelenskyy|Mahatma Gandhi|Jawaharlal Nehru|Indira Gandhi|Atal Bihari Vajpayee|Manmohan Singh|Narendra Modi|Nelson Mandela|Mao Zedong|Deng Xiaoping|Xi Jinping|Kim Jong Un|Lee Kuan Yew|Fidel Castro|Justin Trudeau|Jacinda Ardern|Benazir Bhutto|Golda Meir|Queen Elizabeth II|King Charles III|Pope Francis|Pope Leo XIV|Dalai Lama|Napoleon|Julius Caesar|Cleopatra|Alexander the Great|Ashoka|Akbar|Genghis Khan|Queen Victoria|Simón Bolívar" },
+
+  /* ---------- FOOD & DRINK ---------- */
+  { id: "dishes", name: "Iconic Dishes", group: "Food & Drink",
+    words: "Tom Yum|Green Curry|Banh Mi|Nasi Goreng|Rendang|Laksa|Hainanese Chicken Rice|Kung Pao Chicken|Mapo Tofu|Xiaolongbao|Okonomiyaki|Takoyaki|Katsu Curry|Korean Fried Chicken|Bulgogi|Shakshuka|Moussaka|Souvlaki|Tapas|Gazpacho|Pizza Margherita|Coq au Vin|Boeuf Bourguignon|Quiche Lorraine|Bouillabaisse|Raclette|Schnitzel|Bratwurst|Goulash|Pierogi|Borscht|Full English Breakfast|Shepherd's Pie|Haggis|Sunday Roast|BBQ Ribs|Buffalo Wings|Clam Chowder|Poutine|Tacos al Pastor|Enchiladas|Ceviche|Feijoada|Empanadas|Jollof Rice|Bunny Chow|Tagine|Couscous|Injera|Chicken Tikka Masala|Hyderabadi Biryani|Goan Fish Curry|Chicken 65|Kerala Sadya|Vindaloo" },
+
+  { id: "desserts", name: "Desserts & Sweets", group: "Food & Drink",
+    words: "Tiramisu|Cheesecake|Crème Brûlée|Chocolate Lava Cake|Black Forest Cake|Red Velvet Cake|Apple Pie|Banoffee Pie|Key Lime Pie|Pavlova|Baklava|Churros|Macarons|Éclair|Profiteroles|Mille-feuille|Panna Cotta|Gelato|Sorbet|Brownie|Cupcake|Doughnut|Waffle|Crêpe|Mochi|Bingsu|Tres Leches|Flan|Sticky Toffee Pudding|Trifle|Cinnamon Roll|Apple Strudel|Banana Split|Sundae|Cotton Candy|Fudge|Gulab Jamun|Rasgulla|Jalebi|Kulfi|Rasmalai|Gajar ka Halwa|Mysore Pak|Kaju Katli|Sandesh|Mishti Doi|Payasam|Modak|Besan Ladoo|Barfi|Soan Papdi|Phirni" },
+
+  { id: "fruit-veg", name: "Fruits & Vegetables", group: "Food & Drink",
+    words: "Apple|Banana|Mango|Pineapple|Watermelon|Strawberry|Grapes|Orange|Lemon|Kiwi|Papaya|Guava|Pomegranate|Cherry|Peach|Pear|Plum|Coconut|Avocado|Dragon fruit|Lychee|Jackfruit|Fig|Blueberry|Raspberry|Custard apple|Chikoo|Durian|Passion fruit|Grapefruit|Potato|Tomato|Onion|Garlic|Ginger|Carrot|Cauliflower|Broccoli|Cabbage|Spinach|Okra|Brinjal|Cucumber|Pumpkin|Bitter gourd|Bottle gourd|Capsicum|Green chilli|Corn|Peas|Mushroom|Beetroot|Radish|Sweet potato|Lettuce|Celery|Asparagus|Zucchini|Artichoke|Drumstick" },
+
+  /* ---------- WORLD & NATURE ---------- */
+  { id: "dogs", name: "Dog Breeds", group: "World & Nature",
+    words: "Labrador|Golden Retriever|German Shepherd|Beagle|Pug|Bulldog|French Bulldog|Poodle|Chihuahua|Dachshund|Husky|Rottweiler|Dobermann|Boxer|Great Dane|Dalmatian|Shih Tzu|Pomeranian|Yorkshire Terrier|Border Collie|Corgi|Shiba Inu|Akita|Saint Bernard|Bernese Mountain Dog|Cocker Spaniel|Maltese|Greyhound|Whippet|Basset Hound|Bloodhound|Chow Chow|Samoyed|Alaskan Malamute|Pit Bull|Jack Russell|Afghan Hound|Indian Pariah Dog|Rajapalayam|Mudhol Hound|Bichon Frisé|Lhasa Apso|Cavalier King Charles Spaniel|Australian Shepherd|Weimaraner|Newfoundland|Bull Terrier|Scottish Terrier" },
+
+  { id: "dinosaurs", name: "Dinosaurs & Prehistoric", group: "World & Nature",
+    words: "Tyrannosaurus rex|Triceratops|Stegosaurus|Velociraptor|Brachiosaurus|Diplodocus|Spinosaurus|Ankylosaurus|Pterodactyl|Parasaurolophus|Iguanodon|Allosaurus|Pachycephalosaurus|Brontosaurus|Archaeopteryx|Mosasaurus|Plesiosaurus|Megalodon|Woolly mammoth|Sabre-toothed tiger|Dodo|Giant sloth|Neanderthal|Caveman|Cave painting|Fossil|Amber|Asteroid strike|Ice Age|Dinosaur egg|Palaeontologist|Jurassic Park|Volcanic eruption|Tar pit|Stone tools|Discovery of fire" },
+
+  { id: "weather", name: "Weather & Disasters", group: "World & Nature",
+    words: "Sunshine|Rain|Thunderstorm|Lightning|Rainbow|Double rainbow|Snow|Snowflake|Hail|Fog|Drizzle|Monsoon|Cloudburst|Heatwave|Cold wave|Blizzard|Hurricane|Cyclone|Typhoon|Tornado|Tsunami|Earthquake|Volcano|Avalanche|Landslide|Flood|Drought|Wildfire|Sandstorm|Frost|Icicle|Dew|Breeze|Humidity|Weather forecast|El Niño|Climate change|Polar vortex|Aurora|Petrichor|Puddle|Sunset|Sunrise" },
+
+  { id: "languages", name: "Languages", group: "World & Nature",
+    words: "English|Hindi|Spanish|French|German|Italian|Portuguese|Russian|Mandarin|Cantonese|Japanese|Korean|Arabic|Hebrew|Turkish|Persian|Urdu|Bengali|Punjabi|Marathi|Gujarati|Tamil|Telugu|Kannada|Malayalam|Odia|Assamese|Sanskrit|Latin|Ancient Greek|Dutch|Swedish|Norwegian|Finnish|Polish|Swahili|Zulu|Thai|Vietnamese|Indonesian|Tagalog|Esperanto|Klingon|Elvish|Sign language|Morse code|Braille|Emoji|Python" },
+
+  { id: "travel", name: "Travel & Airports", group: "World & Nature",
+    words: "Passport|Visa|Boarding pass|Check-in|Security check|Customs|Immigration|Duty free|Airport lounge|Gate change|Flight delay|Layover|Jet lag|Window seat|Aisle seat|Middle seat|Overhead bin|Seatbelt sign|Turbulence|Pilot announcement|Cabin crew|In-flight meal|Neck pillow|Baggage claim|Lost luggage|Excess baggage|Taxi queue|Hotel check-in|Room service|Do not disturb|Backpacking|Road trip|Cruise|Hostel|Souvenir|Postcard|Tour guide|Selfie spot|Sunscreen|Travel adapter|Currency exchange|Google Translate|Bucket list|Itinerary|Red-eye flight|Business class|Economy class" },
+
+  /* ---------- MOVIES & TV ---------- */
+  { id: "harry-potter", name: "Harry Potter World", group: "Movies & TV",
+    words: "Harry Potter|Hermione Granger|Ron Weasley|Albus Dumbledore|Severus Snape|Lord Voldemort|Rubeus Hagrid|Draco Malfoy|Sirius Black|Dobby|Hedwig|Luna Lovegood|Neville Longbottom|Ginny Weasley|Fred and George|Minerva McGonagall|Bellatrix Lestrange|Dolores Umbridge|Remus Lupin|Cedric Diggory|Hogwarts|Gryffindor|Slytherin|Hufflepuff|Ravenclaw|Sorting Hat|Quidditch|Golden Snitch|Platform 9¾|Hogwarts Express|Diagon Alley|Gringotts|Azkaban|Dementor|Patronus|Horcrux|Elder Wand|Invisibility Cloak|Marauder's Map|Butterbeer|Chocolate Frog|Howler|Expelliarmus|Wingardium Leviosa|Expecto Patronum|Muggle|Deathly Hallows|Time-Turner|Nimbus 2000|Whomping Willow|Hippogriff|Basilisk|Fawkes|Nagini|Triwizard Tournament" },
+
+  { id: "horror", name: "Horror Movies", group: "Movies & TV",
+    words: "The Exorcist|The Shining|Psycho|Halloween|A Nightmare on Elm Street|Friday the 13th|Scream|The Conjuring|Annabelle|The Nun|It|Saw|The Ring|The Grudge|Paranormal Activity|The Blair Witch Project|Get Out|Us|Hereditary|Midsommar|A Quiet Place|The Babadook|Insidious|Final Destination|The Texas Chain Saw Massacre|The Omen|Rosemary's Baby|Carrie|Poltergeist|Child's Play|28 Days Later|Train to Busan|The Others|The Sixth Sense|Smile|Talk to Me|M3GAN|Nosferatu|Bhoot|Raaz|1920|Tumbbad|Pari|Chucky|Freddy Krueger|Jason Voorhees|Michael Myers|Pennywise|Ghostface|Jigsaw" },
+
+  { id: "oscars", name: "Best Picture Winners", group: "Movies & TV",
+    words: "Casablanca|Gone with the Wind|Ben-Hur|Lawrence of Arabia|The Sound of Music|The Godfather|One Flew Over the Cuckoo's Nest|Rocky|Annie Hall|Gandhi|Amadeus|Out of Africa|Rain Man|The Silence of the Lambs|Schindler's List|Forrest Gump|Braveheart|The English Patient|Titanic|Shakespeare in Love|American Beauty|Gladiator|A Beautiful Mind|Chicago|The Return of the King|Million Dollar Baby|The Departed|No Country for Old Men|Slumdog Millionaire|The Hurt Locker|The King's Speech|The Artist|Argo|12 Years a Slave|Birdman|Spotlight|Moonlight|The Shape of Water|Green Book|Parasite|Nomadland|CODA|Everything Everywhere All at Once|Oppenheimer|Anora" },
+
+  { id: "scifi", name: "Sci-Fi & Fantasy", group: "Movies & TV",
+    words: "Star Wars|Star Trek|The Matrix|Blade Runner|Dune|Avatar|Interstellar|Inception|Back to the Future|The Terminator|Alien|E.T.|Doctor Who|Black Mirror|Stranger Things|The Lord of the Rings|The Hobbit|Game of Thrones|The Witcher|Narnia|Percy Jackson|The Hunger Games|Ready Player One|The Hitchhiker's Guide to the Galaxy|The Time Machine|War of the Worlds|1984|Brave New World|Fahrenheit 451|Lightsaber|Time machine|Teleportation|Robot uprising|Alien invasion|Parallel universe|Time loop|Dragon|Wizard|Elf|Dwarf|Orc|Middle-earth|Westeros|Tatooine|Pandora|Krrish|Ra.One|Enthiran|Koi... Mil Gaya" },
+
+  { id: "musicals", name: "Musicals & Broadway", group: "Movies & TV",
+    words: "The Phantom of the Opera|Les Misérables|Cats|The Lion King|Wicked|Hamilton|Chicago|Grease|Mamma Mia!|West Side Story|The Sound of Music|My Fair Lady|Mary Poppins|Annie|Oliver!|Matilda|Rent|Cabaret|Evita|Jesus Christ Superstar|Hairspray|The Book of Mormon|Dear Evan Hansen|Six|Moulin Rouge!|Dreamgirls|Miss Saigon|Fiddler on the Roof|Singin' in the Rain|La La Land|The Greatest Showman|The Rocky Horror Picture Show|Little Shop of Horrors|Into the Woods|Sweeney Todd|Mean Girls|Heathers|Footloose|Billy Elliot|Joseph and the Amazing Technicolor Dreamcoat|Broadway|West End|Tony Awards" },
+
+  { id: "quotes", name: "Famous Movie Lines", group: "Movies & TV",
+    words: "May the Force be with you|I'll be back|Houston we have a problem|Why so serious?|To infinity and beyond|You can't handle the truth|I'm the king of the world|Show me the money|E.T. phone home|Life is like a box of chocolates|Just keep swimming|I see dead people|Hasta la vista baby|You shall not pass|My precious|Wakanda forever|I am Groot|I am Iron Man|Avengers assemble|Bond. James Bond.|Here's Johnny|There's no place like home|Keep the change ya filthy animal|Run Forrest run|Say hello to my little friend|An offer he can't refuse|Kitne aadmi the|Mogambo khush hua|Bade bade deshon mein|Picture abhi baaki hai mere dost|Mere paas maa hai|Rishte mein toh hum tumhare baap lagte hain|All is well|How's the josh|Jaa Simran jee le apni zindagi|Pushpa jhukega nahi|Thappad se darr nahi lagta|Utha le re baba|Tension lene ka nahi|Don ko pakadna mushkil hi nahi namumkin hai" },
+
+  { id: "game-chars", name: "Video Game Characters", group: "Movies & TV",
+    words: "Mario|Luigi|Princess Peach|Bowser|Yoshi|Donkey Kong|Link|Princess Zelda|Ganondorf|Pikachu|Sonic|Tails|Pac-Man|Kirby|Samus|Master Chief|Lara Croft|Kratos|Nathan Drake|Ezio Auditore|Geralt of Rivia|Steve from Minecraft|Creeper|Crash Bandicoot|Spyro|Rayman|Solid Snake|Cloud Strife|Sephiroth|Ryu|Chun-Li|Scorpion|Sub-Zero|Mega Man|Arthur Morgan|CJ from GTA|Ellie and Joel|Aloy|Doom Slayer|GLaDOS|Sackboy|Jigglypuff|Mewtwo|Among Us crewmate|Angry Birds Red|Fall Guys bean|Gordon Freeman" },
+
+  /* ---------- MUSIC ---------- */
+  { id: "instruments", name: "Musical Instruments", group: "Music",
+    words: "Piano|Guitar|Electric guitar|Bass guitar|Violin|Viola|Cello|Double bass|Harp|Flute|Clarinet|Oboe|Bassoon|Saxophone|Trumpet|Trombone|French horn|Tuba|Drum kit|Cymbals|Xylophone|Triangle|Tambourine|Maracas|Harmonica|Accordion|Bagpipes|Ukulele|Banjo|Mandolin|Organ|Synthesizer|Keytar|Recorder|Bongos|Djembe|Steel drum|Didgeridoo|Sitar|Tabla|Veena|Sarod|Santoor|Shehnai|Bansuri|Harmonium|Mridangam|Dhol|Ghatam|Theremin|Kazoo|Cowbell|Gong" },
+
+  { id: "dances", name: "Dance Styles", group: "Music",
+    words: "Ballet|Salsa|Tango|Waltz|Cha-cha|Samba|Rumba|Flamenco|Hip-hop|Breakdance|Tap dance|Jazz dance|Contemporary|Belly dance|Zumba|Line dancing|Irish step dance|Hula|Haka|K-pop dance|Macarena|Moonwalk|The Floss|Gangnam Style dance|The Twist|Disco|The Robot|Vogue|Swing|Charleston|Bharatanatyam|Kathak|Kuchipudi|Odissi|Kathakali|Mohiniyattam|Manipuri|Bhangra|Garba|Dandiya|Ghoomar|Lavani|Bihu|Chhau|Naagin dance|Lungi dance|Naatu Naatu step|Conga line|Slow dance|Mosh pit" },
+
+  /* ---------- SPORTS ---------- */
+  { id: "teams", name: "Famous Teams & Clubs", group: "Sports",
+    words: "Real Madrid|FC Barcelona|Manchester United|Manchester City|Liverpool|Chelsea|Arsenal|Tottenham Hotspur|Bayern Munich|Borussia Dortmund|Juventus|AC Milan|Inter Milan|Paris Saint-Germain|Ajax|Benfica|Atlético Madrid|Napoli|Celtic|Inter Miami|LA Galaxy|Al-Nassr|Boca Juniors|Flamengo|Mohun Bagan|East Bengal|Kerala Blasters|Los Angeles Lakers|Chicago Bulls|Golden State Warriors|Boston Celtics|New York Yankees|Dallas Cowboys|Kansas City Chiefs|Mumbai Indians|Chennai Super Kings|Royal Challengers Bengaluru|Kolkata Knight Riders|Ferrari F1|Red Bull Racing|All Blacks|Harlem Globetrotters|Team India|Brazil national team|Argentina national team" },
+
+  /* ---------- BRANDS & TECH ---------- */
+  { id: "apps", name: "Apps & Websites", group: "Brands & Tech",
+    words: "Google|YouTube|Wikipedia|Instagram|WhatsApp|Facebook|TikTok|Snapchat|X (Twitter)|LinkedIn|Reddit|Pinterest|Tinder|Bumble|Hinge|Spotify|Netflix|Amazon Prime|Disney+|JioHotstar|Zomato|Swiggy|Uber|Ola|Google Maps|Gmail|Zoom|Microsoft Teams|Slack|Discord|Telegram|ChatGPT|Claude|Duolingo|Shazam|Truecaller|Paytm|PhonePe|Google Pay|Airbnb|Booking.com|Tripadvisor|Canva|Notion|Dropbox|Excel|PowerPoint|Photoshop|Wordle|Chess.com|Twitch|Quora|Stack Overflow|GitHub|IMDb|Goodreads" },
+
+  { id: "clothing", name: "Clothes & Accessories", group: "Brands & Tech",
+    words: "T-shirt|Jeans|Hoodie|Blazer|Suit|Tuxedo|Tie|Bow tie|Polo shirt|Shorts|Skirt|Gown|Saree|Lehenga|Kurta|Salwar kameez|Dhoti|Sherwani|Turban|Dupatta|Kimono|Kilt|Poncho|Raincoat|Trench coat|Leather jacket|Sweater|Cardigan|Scarf|Gloves|Beanie|Baseball cap|Cowboy hat|Top hat|Sunglasses|Wristwatch|Necklace|Earrings|Nose ring|Bangles|Anklet|Handbag|Backpack|Belt|Socks|Sneakers|High heels|Flip-flops|Boots|Kolhapuri chappals|Pyjamas|Onesie|Swimsuit|Apron|Crown|Tiara" },
+
+  /* ---------- PEOPLE & LIFE ---------- */
+  { id: "school", name: "School & College Life", group: "People",
+    words: "Exam|Pop quiz|Homework|Assignment|Deadline|Attendance|Proxy attendance|Principal|Detention|Recess|Canteen|Lunchbox|School bus|Uniform|Blackboard|Chalk|Geometry box|Report card|Parent-teacher meeting|Annual day|Sports day|Science fair|Farewell party|Freshers' party|Hostel|Roommate|Mess food|Library|Lab coat|Viva|Backlog|Placement season|Internship|Group project|Last bench|Class topper|Cheat sheet|Bunking class|Convocation|Scholarship|Tuition class|Coaching centre|JEE|NEET|CAT|GRE|IELTS|Thesis|PhD|Professor|Office hours|All-nighter|Maggi at 3am" },
+
+  { id: "office", name: "Office Life", group: "People",
+    words: "Monday meeting|Daily stand-up|Coffee machine|Water cooler|Boss|Intern|HR|Appraisal|Salary day|Bonus|Promotion|Resignation|Notice period|Work from home|Zoom call|You're on mute|Reply all|Out of office|Overtime|Spreadsheet|PowerPoint deck|Slack message|Team lunch|Offsite|Team building|Printer jam|Badge swipe|Cubicle|Open office|Standing desk|Lanyard|Business card|Elevator pitch|Synergy|Circle back|Let's take this offline|Per my last email|KPIs|Quarterly review|Burnout|Sick leave|Long weekend|Friday feeling|LinkedIn post|Networking|Commute|Hot desk|Coffee break" },
+
+  { id: "wedding", name: "Desi Wedding", group: "People",
+    words: "Baraat|Mehndi|Haldi|Sangeet|Pheras|Mandap|Varmala|Kanyadaan|Vidaai|Sindoor|Mangalsutra|Ghodi|Band baaja|Shaadi buffet|Gol gappa stall|Uncles dancing|Aunty asking when you're getting married|Joota chupai|Dulha|Dulhan|Pagdi|Sehra|Shagun envelope|Wedding photographer|Pre-wedding shoot|Destination wedding|Reception|Cocktail night|Sangeet choreography|Return gift|Rishta aunty|Kundli matching|Pandit ji|Saat phere|Dhol|Wedding card|Sweet box|Honeymoon|Big fat Indian wedding|Paneer tikka stall" },
+
+  /* ---------- PARTY CLASSICS ---------- */
+  { id: "household", name: "Around the House", group: "Party Classics",
+    words: "Sofa|Armchair|Bookshelf|Wardrobe|Bunk bed|Curtains|Carpet|Chandelier|Lamp|Television|Microwave|Oven|Dishwasher|Washing machine|Vacuum cleaner|Ironing board|Toaster|Mixer grinder|Pressure cooker|Rolling pin|Tawa|Spatula|Whisk|Colander|Chopping board|Ladle|Tongs|Bottle opener|Cheese grater|Oven mitt|Shower|Bathtub|Toilet brush|Soap dispenser|Plunger|Mop|Dustpan|Doorbell|Smoke alarm|Light switch|Extension cord|Coat hanger|Laundry basket|Clothesline|Toolbox|Flower pot|Garden hose|Letterbox|Welcome mat|Photo frame|Night light" },
+
+  { id: "emotions", name: "Emotions & Moods", group: "Party Classics",
+    words: "Happy|Sad|Angry|Scared|Surprised|Disgusted|Jealous|Embarrassed|Nervous|Excited|Bored|Confused|Proud|Shy|Guilty|Lonely|Grateful|Hopeful|Relieved|Anxious|Frustrated|Overwhelmed|Hangry|Sleepy|Lovestruck|Heartbroken|Nostalgic|Awkward|Sarcastic|Suspicious|Smug|Shocked|Panicked|Determined|Curious|Impatient|Disappointed|Furious|Ecstatic|Homesick|Starstruck|Petrified|Giddy|Grumpy|Monday mood|Exam stress" },
+
+  { id: "sounds", name: "Make the Sound", group: "Party Classics",
+    words: "Lion|Dog|Cat|Cow|Rooster|Duck|Goat|Horse|Elephant|Monkey|Snake|Owl|Crow|Frog|Pig|Wolf howl|Donkey|Sheep|Cricket chirp|Mosquito|Bee|Pressure cooker whistle|Doorbell|Car horn|Ambulance siren|Train horn|Plane taking off|Motorbike|Phone ringtone|Alarm clock|Thunder|Kettle boiling|Popcorn popping|Blender|Vacuum cleaner|Typewriter|Camera shutter|Microwave beep|WhatsApp notification|Dial-up modem|Mario jump|Lightsaber|Zombie|Ghost|Baby crying|Snoring|Hiccups|Burp|Drum roll|Applause|Fireworks|Opening a soda can" },
+
+  { id: "powers", name: "Superpowers & Magic", group: "Party Classics",
+    words: "Invisibility|Flight|Super strength|Telepathy|Telekinesis|Time travel|Teleportation|Mind reading|X-ray vision|Laser eyes|Shape-shifting|Healing|Immortality|Super speed|Fire breath|Ice powers|Weather control|Talking to animals|Shrinking|Turning giant|Wall crawling|Web shooting|Night vision|Breathing underwater|Stretchy body|Force field|Mind control|Freezing time|Cloning yourself|Magic wand|Spell book|Crystal ball|Flying carpet|Genie's lamp|Magic mirror|Potion|Curse|Three wishes|Disappearing act|Sawing someone in half|Rabbit out of a hat|Card trick|Levitation|Hypnosis|Abracadabra" },
+
+  { id: "toys", name: "Toys", group: "Party Classics",
+    words: "Lego|Barbie|Teddy bear|Rubik's Cube|Yo-yo|Slinky|Frisbee|Kite|Spinning top|Beyblade|Hot Wheels|Remote control car|Action figure|Play-Doh|Etch A Sketch|Jack-in-the-box|Rocking horse|Doll's house|Toy train|Water gun|Nerf gun|Bubble wand|Fidget spinner|Pop It|Tamagotchi|Mr. Potato Head|Furby|Magic 8 Ball|Marbles|Kaleidoscope|Hula hoop|Pogo stick|Scooter|Tricycle|Trampoline|Seesaw|Puppet|Matryoshka doll|Transformers|G.I. Joe|Polly Pocket|My Little Pony|Squishmallow|Labubu" },
+
+    { id: "f1", name: "F1 Drivers", group: "Sports",
+    words: "Lewis Hamilton|Max Verstappen|Michael Schumacher|Ayrton Senna|Alain Prost|Niki Lauda|Fernando Alonso|Sebastian Vettel|Kimi Räikkönen|Nico Rosberg|Jenson Button|Mika Häkkinen|Damon Hill|Nigel Mansell|Jackie Stewart|Juan Manuel Fangio|Jim Clark|James Hunt|Nelson Piquet|Gilles Villeneuve|Jacques Villeneuve|Emerson Fittipaldi|Graham Hill|Mario Andretti|Rubens Barrichello|David Coulthard|Mark Webber|Felipe Massa|Daniel Ricciardo|Charles Leclerc|Lando Norris|Oscar Piastri|George Russell|Carlos Sainz|Sergio Pérez|Valtteri Bottas|Esteban Ocon|Pierre Gasly|Lance Stroll|Yuki Tsunoda|Alexander Albon|Kevin Magnussen|Nico Hülkenberg|Kimi Antonelli|Oliver Bearman|Liam Lawson|Franco Colapinto|Narain Karthikeyan|Karun Chandhok|Toto Wolff|Christian Horner|Pit stop|Pole position|Safety car|Chequered flag|Monaco Grand Prix|Drive to Survive" },
+
+  { id: "recent-history", name: "Modern History", group: "History & Myth",
+    words: "Fall of the Berlin Wall|Collapse of the Soviet Union|Nelson Mandela freed|Gulf War|Hong Kong handover|Death of Princess Diana|Dolly the sheep|Y2K bug|Euro introduced|9/11 attacks|Iraq War|Human Genome Project|Concorde retired|Facebook launched|Indian Ocean tsunami|Hurricane Katrina|Launch of the iPhone|2008 financial crisis|Mumbai 26/11 attacks|Obama elected|Bitcoin created|Arab Spring|Fukushima disaster|Death of Osama bin Laden|India wins 2011 World Cup|London Olympics|Higgs boson discovery|Ice Bucket Challenge|Ebola outbreak|Paris Agreement|Brexit vote|Demonetisation in India|Trump elected|MeToo movement|First image of a black hole|Notre-Dame fire|Australian bushfires|COVID-19 pandemic|Lockdown|Black Lives Matter protests|Capitol riot|Suez Canal blockage|James Webb Telescope launch|Russian invasion of Ukraine|Death of Queen Elizabeth II|Argentina wins 2022 World Cup|ChatGPT launch|Elon Musk buys Twitter|Chandrayaan-3 Moon landing|Titan submersible|Coronation of King Charles|Paris 2024 Olympics" },
+
+  { id: "fin-scandals", name: "Financial Crashes & Scandals", group: "Knowledge",
+    words: "Tulip Mania|South Sea Bubble|Mississippi Bubble|Wall Street Crash of 1929|Great Depression|Weimar hyperinflation|Black Monday 1987|Japanese asset bubble|Black Wednesday|Barings Bank collapse|Nick Leeson|Asian Financial Crisis|Russian default of 1998|Long-Term Capital Management|Dot-com bubble|Enron|WorldCom|Bernie Madoff|Ponzi scheme|Charles Ponzi|Jordan Belfort|Subprime mortgage crisis|Bear Stearns|Lehman Brothers collapse|AIG bailout|Northern Rock bank run|Too big to fail|Flash Crash|Greek debt crisis|Eurozone crisis|Zimbabwe hyperinflation|LIBOR scandal|London Whale|Panama Papers|Volkswagen Dieselgate|Wells Fargo fake accounts|1MDB scandal|Theranos|Wirecard|GameStop short squeeze|Archegos|Evergrande|Terra Luna crash|FTX collapse|Sam Bankman-Fried|Silicon Valley Bank collapse|Credit Suisse rescue|Harshad Mehta scam|Ketan Parekh|Satyam scandal|Sahara scam|Saradha scam|Vijay Mallya|Nirav Modi PNB fraud|IL&FS collapse|Yes Bank crisis|Hindenburg Research|Bank run|Bailout" },
+
+  { id: "pasta", name: "Pasta", group: "Food & Drink",
+    words: "Spaghetti|Penne|Fusilli|Farfalle|Rigatoni|Linguine|Fettuccine|Tagliatelle|Pappardelle|Lasagne|Ravioli|Tortellini|Gnocchi|Macaroni|Orecchiette|Orzo|Conchiglie|Cannelloni|Bucatini|Ziti|Rotini|Capellini|Angel hair|Vermicelli|Ditalini|Cavatappi|Paccheri|Mafaldine|Radiatori|Gemelli|Campanelle|Strozzapreti|Trofie|Agnolotti|Cappelletti|Manicotti|Stelline|Alphabet pasta|Carbonara|Cacio e Pepe|Aglio e Olio|Bolognese|Pesto alla Genovese|Arrabbiata|Puttanesca|Alfredo|Amatriciana|Pasta alla Norma|Spaghetti alle Vongole|Pasta Primavera|Mac and Cheese|Baked ziti|Spaghetti and meatballs|Lasagne al forno" },
+
+  { id: "brands", name: "Famous Brands", group: "Brands & Tech",
+    words: "Coca-Cola|Pepsi|McDonald's|KFC|Burger King|Subway|Starbucks|Domino's|Pizza Hut|Nike|Adidas|Apple|Samsung|Google|Amazon|Netflix|Disney|Lego|IKEA|Nestlé|KitKat|Cadbury|Oreo|Nutella|Red Bull|Heinz|Kellogg's|Pringles|Lay's|M&M's|Toblerone|Lindt|Ferrero Rocher|Colgate|Dove|Gillette|Nivea|L'Oréal|Pampers|Duracell|Sony|Canon|GoPro|Rolex|Ray-Ban|Visa|Mastercard|American Express|PayPal|Uber|Airbnb|Spotify|YouTube|Instagram|Barbie|Hello Kitty|Michelin|Shell|Gucci|Louis Vuitton|Chanel|Tiffany & Co." },
+
+  { id: "car-makers", name: "Car Companies", group: "Brands & Tech",
+    words: "Toyota|Volkswagen|Ford|General Motors|Chevrolet|Honda|Nissan|Hyundai|Kia|BMW|Mercedes-Benz|Audi|Porsche|Ferrari|Lamborghini|Maserati|Alfa Romeo|Fiat|Lancia|Bugatti|Bentley|Rolls-Royce|Aston Martin|Jaguar|Land Rover|McLaren|Lotus|Mini|Volvo|Saab|Peugeot|Renault|Citroën|Škoda|SEAT|Opel|Dacia|Tesla|Rivian|Lucid|BYD|Geely|NIO|Mazda|Subaru|Mitsubishi|Suzuki|Lexus|Infiniti|Acura|Cadillac|Lincoln|Dodge|Jeep|Chrysler|Buick|Tata Motors|Mahindra|Maruti Suzuki|Hindustan Motors|Koenigsegg|Pagani" },
 
   { id: "abba", name: "ABBA Songs", group: "Music",
     words: "Dancing Queen|Mamma Mia|Waterloo|Fernando|Take a Chance on Me|The Winner Takes It All|Gimme! Gimme! Gimme!|Super Trouper|Money, Money, Money|Knowing Me, Knowing You|Chiquitita|SOS|Voulez-Vous|Thank You for the Music|I Have a Dream|Lay All Your Love on Me|Does Your Mother Know|Honey, Honey|The Name of the Game|Ring Ring|Summer Night City|One of Us|Head Over Heels|Slipping Through My Fingers|Angeleyes|Eagle|When All Is Said and Done|Our Last Summer|Hasta Mañana|I Do, I Do, I Do, I Do, I Do|I Still Have Faith in You|Don't Shut Me Down" },

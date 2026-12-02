@@ -164,7 +164,12 @@ footer.foot{padding:70px 0 44px;text-align:center;font-size:10px;letter-spacing:
 .zone:active{background:rgba(255,255,255,.18)}
 #wordbox{position:absolute;left:5vw;right:5vw;top:18vh;bottom:16vh;z-index:3;display:flex;align-items:center;justify-content:center;pointer-events:none}
 #word{width:100%;max-height:100%;text-align:center;font-weight:600;line-height:1;letter-spacing:-.025em;overflow:hidden;overflow-wrap:break-word}
-#wordbox.in #word{animation:rise .35s cubic-bezier(.2,.8,.2,1)}
+#wordbox.in #word,#wordbox.in #pic{animation:rise .35s cubic-bezier(.2,.8,.2,1)}
+#pic{display:block;max-width:100%;max-height:calc(100% - 64px);min-height:0;object-fit:contain;border-radius:12px;
+  box-shadow:0 18px 50px rgba(16,16,42,.22),0 2px 8px rgba(16,16,42,.12);background:#fff}
+#wordbox.visual{flex-direction:column;gap:12px;top:calc(78px + env(safe-area-inset-top));bottom:calc(46px + env(safe-area-inset-bottom))}
+#wordbox.visual #word{width:auto;font-size:clamp(15px,3.6vmin,26px)!important;font-weight:600;letter-spacing:-.01em;line-height:1.15;overflow:visible}
+#by{font-size:10px;text-transform:uppercase;letter-spacing:.18em;font-weight:600;color:var(--muted);margin-top:-6px}
 @keyframes rise{from{opacity:0;transform:translateY(14px);filter:blur(6px)}to{opacity:1;transform:none;filter:none}}
 .mode{position:absolute;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:3;white-space:nowrap}
 .overlay{position:absolute;inset:0;z-index:5;display:none;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:14px;padding:24px}
@@ -314,7 +319,7 @@ footer.foot{padding:70px 0 44px;text-align:center;font-size:10px;letter-spacing:
   </div>
   <button class="zone l" id="zoneL" aria-label="Pass"><span class="eyebrow">← Pass</span></button>
   <button class="zone r" id="zoneR" aria-label="Correct"><span class="eyebrow">Correct →</span></button>
-  <div id="wordbox"><div id="word"></div></div>
+  <div id="wordbox"><img id="pic" alt="" hidden><div id="word"></div><div id="by" hidden></div></div>
   <div class="mode eyebrow" id="modeTag">Tap mode</div>
 
   <div class="overlay frost" id="cd"><div class="eyebrow">Hold it to your forehead</div><div id="cdN">3</div></div>
@@ -418,7 +423,48 @@ footer.foot{padding:70px 0 44px;text-align:center;font-size:10px;letter-spacing:
 
   /* ---------- decks ---------- */
   const splitWords = s => [...new Set(String(s).split(/\n|\||,/).map(w => w.trim()).filter(Boolean))];
-  const BUILTIN = (window.DECKS || []).map(d => ({ ...d, words: [...new Set(d.words.split("|").map(w => w.trim()).filter(Boolean))] }));
+  // Picture decks: images: [[name, wikipediaTitle, artist], ...]. Everything else: words split on "|" only.
+  const IMAGES = {};
+  const BUILTIN = (window.DECKS || []).map(d => {
+    if (Array.isArray(d.images)) {
+      const words = d.images.map(x => {
+        const [name, wiki, by] = Array.isArray(x) ? x : [x, x, ""];
+        IMAGES[name] = { wiki: wiki || name, by: by || "" };
+        return name;
+      });
+      return { ...d, visual: true, words: [...new Set(words)] };
+    }
+    return { ...d, words: [...new Set(String(d.words || "").split("|").map(w => w.trim()).filter(Boolean))] };
+  });
+
+  /* ---------- painting images, fetched live from Wikipedia ---------- */
+  const imgCache = {}; // name -> image url, or null if the article has no image
+  async function fetchImages(names) {
+    const need = [...new Set(names)].filter(n => IMAGES[n] && !(n in imgCache));
+    for (let i = 0; i < need.length; i += 40) {
+      const chunk = need.slice(i, i + 40);
+      const url = "https://en.wikipedia.org/w/api.php?action=query&format=json&formatversion=2&origin=*" +
+        "&prop=pageimages&piprop=thumbnail&pithumbsize=960&pilimit=50&redirects=1&titles=" +
+        encodeURIComponent(chunk.map(n => IMAGES[n].wiki).join("|"));
+      try {
+        const j = await (await fetch(url)).json();
+        const q = j.query || {};
+        const follow = t => {
+          (q.normalized || []).forEach(x => { if (x.from === t) t = x.to; });
+          (q.redirects || []).forEach(x => { if (x.from === t) t = x.to; });
+          return t;
+        };
+        const byTitle = {};
+        (q.pages || []).forEach(pg => { byTitle[pg.title] = pg.thumbnail ? pg.thumbnail.source : null; });
+        chunk.forEach(n => {
+          const src = byTitle[follow(IMAGES[n].wiki)];
+          imgCache[n] = src || null;
+          if (src) { const im = new Image(); im.src = src; } // warm the browser cache
+        });
+      } catch (e) { /* offline or blocked: those cards fall back to text */ }
+    }
+  }
+  const withTimeout = (p, ms) => Promise.race([p, new Promise(r => setTimeout(r, ms))]);
   const allDecks = () => [...BUILTIN, ...custom.map(d => ({ ...d, group: "Your decks", custom: true }))];
   const findDeck = id => allDecks().find(d => d.id === id);
   const groupList = () => ["Your decks", ...(window.DECK_GROUPS || [])];
@@ -451,7 +497,7 @@ footer.foot{padding:70px 0 44px;text-align:center;font-size:10px;letter-spacing:
     b.querySelector(".num").textContent = pad(index);
     b.querySelector(".nm").textContent = d.name;
     const best = bestFor(d.name);
-    b.querySelector(".ct").textContent = d.words.length.toLocaleString() + " words" + (best !== null && !mixMode ? " · best " + best : "");
+    b.querySelector(".ct").textContent = d.words.length.toLocaleString() + (d.visual ? " paintings" : " words") + (best !== null && !mixMode ? " · best " + best : "");
     if (d.custom && !mixMode) {
       const tools = document.createElement("div"); tools.className = "tools";
       tools.innerHTML = `<span data-a="edit">Edit</span><span data-a="share">Share</span>`;
@@ -642,6 +688,7 @@ footer.foot{padding:70px 0 44px;text-align:center;font-size:10px;letter-spacing:
     $("#rName").textContent = d.name;
     $("#rSub").textContent = `${d.words.length.toLocaleString()} words · ${settings.time} seconds`;
     $("#playerName").value = settings.name || "";
+    fetchImages(d.words.filter(w => IMAGES[w]));
     show("ready");
   }
   $("#backBtn").onclick = () => { show("home"); renderHome(); };
@@ -724,6 +771,8 @@ footer.foot{padding:70px 0 44px;text-align:center;font-size:10px;letter-spacing:
     audio();
     if (settings.tilt) await askMotion();
     goFullscreen(); keepAwake();
+    const pics = deck.words.filter(w => IMAGES[w]);
+    if (pics.length) withTimeout(fetchImages(pics), 2500);
     round = { state: "countdown", results: [], score: 0, left: settings.time * 1000, total: settings.time * 1000, word: null, locked: false, endAt: 0 };
     armed = false; lastSec = null;
     show("play"); updateModeTag();
@@ -757,19 +806,27 @@ footer.foot{padding:70px 0 44px;text-align:center;font-size:10px;letter-spacing:
   }
   function nextWord() {
     round.word = drawWord();
-    $("#word").textContent = round.word;
-    const box = $("#wordbox"); box.classList.remove("in"); void box.offsetWidth; box.classList.add("in");
-    fitWord(); round.locked = false; armed = false;
+    const w = $("#word"), box = $("#wordbox"), pic = $("#pic"), by = $("#by");
+    const src = IMAGES[round.word] && imgCache[round.word];
+    w.textContent = round.word;
+    box.classList.toggle("visual", !!src);
+    pic.hidden = !src; by.hidden = !src;
+    if (src) { pic.src = src; pic.alt = round.word; by.textContent = IMAGES[round.word].by; w.style.fontSize = ""; }
+    else { pic.removeAttribute("src"); }
+    box.classList.remove("in"); void box.offsetWidth; box.classList.add("in");
+    if (!src) fitWord();
+    round.locked = false; armed = false;
   }
   function fitWord() {
     const w = $("#word"), box = $("#wordbox");
+    if (box.classList.contains("visual")) return;
     const len = round && round.word ? round.word.length : 6;
     let size = Math.min(box.clientWidth / Math.max(4, Math.min(len, 12)) * 1.6, box.clientHeight * .8, 230);
     w.style.fontSize = size + "px";
     let guard = 0;
     while ((w.scrollWidth > box.clientWidth || w.scrollHeight > box.clientHeight) && size > 18 && guard++ < 80) { size -= 4; w.style.fontSize = size + "px"; }
   }
-  window.addEventListener("resize", () => { if (round && round.word) fitWord(); });
+  window.addEventListener("resize", () => { if (round && round.word && !$("#wordbox").classList.contains("visual")) fitWord(); });
 
   function answer(correct) {
     if (!round || round.state !== "playing" || round.locked) return;
