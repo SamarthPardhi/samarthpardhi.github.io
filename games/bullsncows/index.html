@@ -8,7 +8,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="bulls.">
-<meta name="description" content="bulls & cows. — crack the computer's secret number. Bulls: right digit, right place. Cows: right digit, wrong place.">
+<meta name="description" content="bulls & cows. — guess the secret number. Bulls: right digit, right place. Cows: right digit, wrong place.">
 <title>bulls &amp; cows. — a number guessing game</title>
 <style>
 :root{
@@ -109,16 +109,15 @@ h2{margin:0;font-size:clamp(28px,3.6vw,44px);font-weight:500;line-height:1.06;le
 .under{display:flex;justify-content:center;margin-top:8px}
 
 /* ---------- legend ---------- */
-.legend{display:grid;grid-template-columns:1fr 1fr 1.6fr;gap:12px 22px;align-items:center;padding:16px 20px;margin-bottom:22px}
+.legend{display:grid;grid-template-columns:1fr 1fr;gap:12px 22px;align-items:center;padding:16px 20px;margin-bottom:22px}
 .lg{display:flex;gap:12px;align-items:center}
 .lgdot{flex:0 0 18px;height:18px;border-radius:50%;display:block}
 .lgdot.b{background:#22242e}
 .lgdot.c{border:2px solid var(--pink);background:rgba(188,70,124,.18)}
 .lg b{display:block;font-size:17px;font-weight:500;letter-spacing:-.01em}
 .lg span{font-size:13px;color:var(--muted);line-height:1.4}
-.lgex{margin:0;padding-left:22px;border-left:1px solid var(--line)}
-@media(max-width:860px){.legend{grid-template-columns:1fr 1fr;gap:4px 18px}.lgex{grid-column:1/-1;margin-top:12px;padding:12px 0 0;border-left:0;border-top:1px solid var(--line)}}
-@media(max-width:400px){.legend{grid-template-columns:1fr;gap:12px}.lgex{margin-top:2px}}
+@media(max-width:860px){.legend{grid-template-columns:1fr 1fr;gap:4px 18px}}
+@media(max-width:400px){.legend{grid-template-columns:1fr;gap:12px}}
 
 /* ---------- notes ---------- */
 .notes{padding:16px 18px;margin-bottom:14px}
@@ -215,9 +214,8 @@ footer.foot{padding:70px 0 44px;text-align:center;font-size:10px;letter-spacing:
 
 <main class="wrap">
   <section class="hero">
-    <div class="eyebrow">A number game for one stubborn brain</div>
-    <h1 style="margin-top:28px"><span>bulls</span><span>&amp; cows.</span></h1>
-    <p class="intro">The computer has a secret number. Guess it. Each guess tells you how many digits are in the right place, and how many are in the number but in the wrong place.</p>
+    <h1><span>bulls</span><span>&amp; cows.</span></h1>
+    <p class="intro">I have a secret number. Guess it. Each guess tells you how many digits are in the right place, and how many are in the number but in the wrong place.</p>
 
     <div class="panel glass">
       <div class="ctl"><span class="eyebrow">Digits</span>
@@ -236,7 +234,7 @@ footer.foot{padding:70px 0 44px;text-align:center;font-size:10px;letter-spacing:
 
   <section class="chapter">
     <div class="chapter-head">
-      <div><div class="eyebrow" id="roundEye">Round</div><h2 id="roundTitle">Crack the number.</h2></div>
+      <div class="eyebrow" id="roundEye">Round</div>
       <span class="note" id="countNote">No guesses yet</span>
     </div>
 
@@ -249,12 +247,11 @@ footer.foot{padding:70px 0 44px;text-align:center;font-size:10px;letter-spacing:
         <i class="lgdot c"></i>
         <div><b>Cow</b><span>Right digit, wrong position.</span></div>
       </div>
-      <p class="note lgex">Secret 4271, guess 1234 → 1 bull (the 2 is in place), 2 cows (the 1 and 4 are in the number but elsewhere). The 3 is neither. All bulls means you've cracked it.</p>
     </div>
     <div class="game">
       <div class="card glass">
         <div class="slots" id="slots"></div>
-        <div class="msg" id="msg">Type or tap your guess</div>
+        <div class="msg" id="msg">&nbsp;</div>
         <div class="keys" id="keys"></div>
         <div class="actrow">
           <button class="btn sm" id="clrBtn">Clear</button>
@@ -266,7 +263,7 @@ footer.foot{padding:70px 0 44px;text-align:center;font-size:10px;letter-spacing:
 
       <div>
         <div class="notes glass">
-          <div class="top"><span class="eyebrow">Notes — tap to mark a digit</span><button class="textlink" id="notesClr" style="padding:0;font-size:12px">Reset</button></div>
+          <div class="top"><span></span><button class="textlink" id="notesClr" style="padding:0;font-size:12px">Reset</button></div>
           <div class="chips" id="chips"></div>
           <p class="note" style="margin:10px 0 0">Once: ruled out. Twice: definitely in. Three times: back to unknown. The keypad shows the same marks.</p>
         </div>
@@ -289,7 +286,7 @@ footer.foot{padding:70px 0 44px;text-align:center;font-size:10px;letter-spacing:
   <div class="sheet howto">
     <div class="eyebrow">How to play</div>
     <h2>Bulls and cows.</h2>
-    <p>The computer picks a secret number. Leading zeros count, so 0427 is fine. With repeats off, every digit is different.</p>
+    <p>I pick a secret number. Leading zeros count, so 0427 is fine. With repeats off, every digit in my number is different, but your guesses can still repeat digits.</p>
     <div class="r"><div class="ico"><i style="background:#22242e"></i></div>
       <div><b>Bull</b><span>Right digit, right position.</span></div></div>
     <div class="r"><div class="ico"><i style="border:1.5px solid var(--pink);background:rgba(188,70,124,.18)"></i></div>
@@ -356,14 +353,13 @@ footer.foot{padding:70px 0 44px;text-align:center;font-size:10px;letter-spacing:
     S.cur = []; S.hist = []; S.over = false; S.notes = [0,0,0,0,0,0,0,0,0,0];
     closeModals();
     renderAll();
-    say("Type or tap your guess");
+    say("");
   }
 
   // ---------- input ----------
   function press(d){
     if(S.over) return;
     if(S.cur.length >= S.n){ say("That's " + S.n + " digits — submit or delete", true); return; }
-    if(!S.rep && S.cur.indexOf(d) >= 0){ say("No repeats in this mode", true); return; }
     S.cur.push(d);
     say(S.cur.length === S.n ? "Press enter or the arrow" : "");
     renderEntry();
@@ -426,9 +422,8 @@ footer.foot{padding:70px 0 44px;text-align:center;font-size:10px;letter-spacing:
     var order = [1,2,3,4,5,6,7,8,9,0];
     for(var k=0;k<10;k++){
       var d = order[k];
-      var used = !S.rep && S.cur.indexOf(d) >= 0;
       var cls = "key" + (S.notes[d] === 1 ? " out" : S.notes[d] === 2 ? " in" : "");
-      kh += '<button class="' + cls + '" data-d="' + d + '"' + (used || S.over ? " disabled" : "") + ">" + d + "</button>";
+      kh += '<button class="' + cls + '" data-d="' + d + '"' + (S.over ? " disabled" : "") + ">" + d + "</button>";
     }
     $("keys").innerHTML = kh;
 
