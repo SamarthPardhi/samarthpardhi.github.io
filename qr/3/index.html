@@ -58,6 +58,8 @@
     .eyebrow { margin: 0; font-size: 11px; letter-spacing: .16em; text-transform: uppercase; color: var(--faint); }
     h1, h2 { margin: 0; font-weight: 600; letter-spacing: -.01em; line-height: 1.08; text-wrap: balance; }
     h1 { font-size: clamp(2.3rem, 11vw, 2.9rem); }
+    .lead { margin: 0; font-size: clamp(1.25rem, 5.4vw, 1.5rem); font-weight: 400; line-height: 1.38; letter-spacing: -.005em; color: var(--text); text-wrap: balance; }
+    .lead strong { font-weight: 600; }
     h2 { font-size: clamp(1.55rem, 7vw, 1.9rem); }
     .card { background: var(--glass); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); border: 1px solid var(--line); border-radius: 18px; box-shadow: var(--shadow); }
     .dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; flex: none; }
@@ -142,7 +144,7 @@
     .news { padding: 16px 18px; background: linear-gradient(135deg, rgba(255,255,255,.76), rgba(255,233,244,.66)); }
     .news .lab { margin: 0 0 6px; font-size: .78rem; letter-spacing: .14em; text-transform: uppercase; color: var(--faint); }
     .news .head { margin: 0; font-size: 1.35rem; font-weight: 600; display: flex; align-items: center; gap: 9px; }
-    .news .head b { color: var(--bad); font-weight: 600; }
+    .news .head b { color: var(--bad); font-weight: 600; margin-left: auto; }
     .news .sub { margin: 4px 0 0; color: var(--muted); }
     .news .joke { margin: 8px 0 0; font-size: .92rem; font-style: italic; color: var(--muted); }
     .money { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; }
@@ -174,6 +176,7 @@
     body.is-host .phone { display: none; }
     .host .panel { padding: 3.4vh 2.4vw; display: flex; flex-direction: column; gap: 2.2vh; }
     .host h1 { font-size: clamp(2.2rem, 4vw, 3.8rem); }
+    .host .lead { font-size: clamp(1.3rem, 2.3vw, 2.4rem); }
     .host .eyebrow { font-size: clamp(11px, .9vw, 14px); }
     .host .board { padding: .6vh 1.4vw; }
     .host .board .ahead, .host .board .arow { grid-template-columns: minmax(0, 1fr) 5.8em 5.8em; }
@@ -279,18 +282,13 @@
 
     <!-- 1. the scenario -->
     <section class="screen active" id="s-intro" aria-labelledby="t-intro">
-      <p class="eyebrow">Live game · 1 minute</p>
-      <h1 id="t-intro">€100.<br />Three assets.</h1>
-      <div class="card board" role="img" aria-label="Memecoin, Paris studio and Wine. Last year: plus 25%, plus 8%, plus 6%. Next year: unknown."><div class="ahead"><span></span><span>Last year</span><span>Next year</span></div><div class="arow"><div class="who"><span class="emo">🐕</span><span class="txt"><span class="nm"><i class="dot a"></i>Memecoin</span><span class="tg">your cousin’s dog coin</span></span></div><b class="v">+25%</b><b class="q">?</b></div><div class="arow"><div class="who"><span class="emo">🏠</span><span class="txt"><span class="nm"><i class="dot b"></i>Paris studio</span><span class="tg">9 m², fifth floor, no lift</span></span></div><b class="v">+8%</b><b class="q">?</b></div><div class="arow"><div class="who"><span class="emo">🍷</span><span class="txt"><span class="nm"><i class="dot c"></i>Wine</span><span class="tg">a case of Bordeaux</span></span></div><b class="v">+6%</b><b class="q">?</b></div></div>
-      <div class="card catch">
-        <p class="k">One of them might crash −40%.</p>
-        <p class="m">Which one? Nobody knows.<br /><strong>Not even the odds.</strong></p>
-      </div>
+      <p class="lead" id="t-intro">You have <strong>€100</strong> to invest in three assets. Next year, one of them might <strong>crash by 40%</strong>, but nobody knows which one, or how likely that is.</p>
+      <div class="card board" role="img" aria-label="Memecoin, Paris studio and Wine. Last year: plus 25%, plus 8%, plus 6%. Next year: unknown."><div class="ahead"><span></span><span>Last year</span><span>Next year</span></div><div class="arow"><div class="who"><span class="emo">🐕</span><span class="txt"><span class="nm"><i class="dot a"></i>Memecoin</span><span class="tg">cousin’s dog coin</span></span></div><b class="v">+25%</b><b class="q">?</b></div><div class="arow"><div class="who"><span class="emo">🏠</span><span class="txt"><span class="nm"><i class="dot b"></i>Paris studio</span><span class="tg">9 m², no lift</span></span></div><b class="v">+8%</b><b class="q">?</b></div><div class="arow"><div class="who"><span class="emo">🍷</span><span class="txt"><span class="nm"><i class="dot c"></i>Wine</span><span class="tg">case of Bordeaux</span></span></div><b class="v">+6%</b><b class="q">?</b></div></div>
       <div class="cta">
-        <button class="go" id="toChoose" aria-label="Choose where your €100 goes">
+        <button class="go" id="toChoose" aria-label="Choose your portfolio">
           <svg viewBox="0 0 24 24" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
         </button>
-        <small>Choose</small>
+        <small>Choose your portfolio</small>
       </div>
       <div class="foot"><div class="sig">Samarth Pardhi</div></div>
     </section>
@@ -309,12 +307,12 @@
         <button class="thumb" id="t1" role="slider" aria-label="Handle between Memecoin and Studio" aria-valuemin="0" aria-valuemax="100"></button>
         <button class="thumb" id="t2" role="slider" aria-label="Handle between Studio and Wine" aria-valuemin="0" aria-valuemax="100"></button>
       </div>
-      <p class="dragnote">Drag the two handles</p>
+      <p class="dragnote">Drag the handles</p>
       <div class="lockbar"><button class="pill" id="lock" disabled>Lock in</button></div>
       <div class="foot"><div class="sig">Samarth Pardhi</div></div>
     </section>
 
-    <!-- 3. five seconds = one year -->
+    <!-- 3. three seconds = one year -->
     <section class="screen" id="s-count" aria-live="polite">
       <p class="eyebrow">Locked in</p>
       <h2 id="lockedName">—</h2>
@@ -322,7 +320,7 @@
         <div class="ring" aria-hidden="true">
           <div class="glass"></div>
           <svg viewBox="0 0 200 200"><circle class="track" cx="100" cy="100" r="88" fill="none" stroke-width="6"></circle><circle class="prog" id="prog" cx="100" cy="100" r="88" fill="none" stroke-width="6"></circle></svg>
-          <div class="num" id="num">5</div>
+          <div class="num" id="num">3</div>
         </div>
         <div class="month" id="month">January</div>
       </div>
@@ -331,14 +329,14 @@
 
     <!-- 4. the result -->
     <section class="screen" id="s-result">
-      <p class="eyebrow">One year later · <span id="rName"></span></p>
+      <p class="eyebrow">One year later<span id="rName" hidden></span></p>
       <div class="card news">
         <p class="lab">Nature hit your biggest bet</p>
-        <p class="head"><span class="dot a" id="rDot"></span><span id="rHead">🐕 Memecoin crashed</span> <b>−40%</b></p>
+        <p class="head"><span class="dot a" id="rDot"></span><span id="rHead">🐕 Memecoin</span> <b>−40%</b></p>
         <p class="sub">The other two rose 10%.</p>
         <p class="joke" id="rJoke"></p>
       </div>
-      <p class="youend">You end the year with</p>
+      <p class="youend">You end with</p>
       <div class="money"><span class="big" id="rMoney">€100</span><span class="delta" id="rDelta"></span></div>
       <div class="card chart">
         <h3>Worst case, by split</h3>
@@ -359,13 +357,8 @@
   <!-- ================= HOST (projector) ================= -->
   <div class="host" id="host">
     <section class="card panel">
-      <p class="eyebrow">Live game · 1 minute</p>
-      <h1>€100. Three assets.</h1>
-      <div class="card board" role="img" aria-label="Memecoin, Paris studio and Wine. Last year: plus 25%, plus 8%, plus 6%. Next year: unknown."><div class="ahead"><span></span><span>Last year</span><span>Next year</span></div><div class="arow"><div class="who"><span class="emo">🐕</span><span class="txt"><span class="nm"><i class="dot a"></i>Memecoin</span><span class="tg">your cousin’s dog coin</span></span></div><b class="v">+25%</b><b class="q">?</b></div><div class="arow"><div class="who"><span class="emo">🏠</span><span class="txt"><span class="nm"><i class="dot b"></i>Paris studio</span><span class="tg">9 m², fifth floor, no lift</span></span></div><b class="v">+8%</b><b class="q">?</b></div><div class="arow"><div class="who"><span class="emo">🍷</span><span class="txt"><span class="nm"><i class="dot c"></i>Wine</span><span class="tg">a case of Bordeaux</span></span></div><b class="v">+6%</b><b class="q">?</b></div></div>
-      <div class="card catch">
-        <p class="k">One of them might crash −40%.</p>
-        <p class="m">Which one? Nobody knows. <strong>Not even the odds.</strong></p>
-      </div>
+      <p class="lead">You have <strong>€100</strong> to invest in three assets. Next year, one of them might <strong>crash by 40%</strong>, but nobody knows which one, or how likely that is.</p>
+      <div class="card board" role="img" aria-label="Memecoin, Paris studio and Wine. Last year: plus 25%, plus 8%, plus 6%. Next year: unknown."><div class="ahead"><span></span><span>Last year</span><span>Next year</span></div><div class="arow"><div class="who"><span class="emo">🐕</span><span class="txt"><span class="nm"><i class="dot a"></i>Memecoin</span><span class="tg">cousin’s dog coin</span></span></div><b class="v">+25%</b><b class="q">?</b></div><div class="arow"><div class="who"><span class="emo">🏠</span><span class="txt"><span class="nm"><i class="dot b"></i>Paris studio</span><span class="tg">9 m², no lift</span></span></div><b class="v">+8%</b><b class="q">?</b></div><div class="arow"><div class="who"><span class="emo">🍷</span><span class="txt"><span class="nm"><i class="dot c"></i>Wine</span><span class="tg">case of Bordeaux</span></span></div><b class="v">+6%</b><b class="q">?</b></div></div>
       <div class="qrrow">
         <div class="qrbox" aria-label="QR code to samarthpardhi.github.io/qr/3"><svg viewBox="-1 -1 31 31" xmlns="http://www.w3.org/2000/svg" shape-rendering="crispEdges" role="img" aria-label="QR code"><rect x="-1" y="-1" width="31" height="31" fill="#fff"/><path fill="#111" d="M0 0h1v1h-1zM1 0h1v1h-1zM2 0h1v1h-1zM3 0h1v1h-1zM4 0h1v1h-1zM5 0h1v1h-1zM6 0h1v1h-1zM10 0h1v1h-1zM12 0h1v1h-1zM13 0h1v1h-1zM14 0h1v1h-1zM15 0h1v1h-1zM16 0h1v1h-1zM18 0h1v1h-1zM19 0h1v1h-1zM22 0h1v1h-1zM23 0h1v1h-1zM24 0h1v1h-1zM25 0h1v1h-1zM26 0h1v1h-1zM27 0h1v1h-1zM28 0h1v1h-1zM0 1h1v1h-1zM6 1h1v1h-1zM9 1h1v1h-1zM11 1h1v1h-1zM13 1h1v1h-1zM14 1h1v1h-1zM15 1h1v1h-1zM18 1h1v1h-1zM22 1h1v1h-1zM28 1h1v1h-1zM0 2h1v1h-1zM2 2h1v1h-1zM3 2h1v1h-1zM4 2h1v1h-1zM6 2h1v1h-1zM10 2h1v1h-1zM14 2h1v1h-1zM15 2h1v1h-1zM16 2h1v1h-1zM17 2h1v1h-1zM19 2h1v1h-1zM20 2h1v1h-1zM22 2h1v1h-1zM24 2h1v1h-1zM25 2h1v1h-1zM26 2h1v1h-1zM28 2h1v1h-1zM0 3h1v1h-1zM2 3h1v1h-1zM3 3h1v1h-1zM4 3h1v1h-1zM6 3h1v1h-1zM9 3h1v1h-1zM10 3h1v1h-1zM13 3h1v1h-1zM15 3h1v1h-1zM16 3h1v1h-1zM18 3h1v1h-1zM22 3h1v1h-1zM24 3h1v1h-1zM25 3h1v1h-1zM26 3h1v1h-1zM28 3h1v1h-1zM0 4h1v1h-1zM2 4h1v1h-1zM3 4h1v1h-1zM4 4h1v1h-1zM6 4h1v1h-1zM9 4h1v1h-1zM12 4h1v1h-1zM14 4h1v1h-1zM15 4h1v1h-1zM17 4h1v1h-1zM18 4h1v1h-1zM20 4h1v1h-1zM22 4h1v1h-1zM24 4h1v1h-1zM25 4h1v1h-1zM26 4h1v1h-1zM28 4h1v1h-1zM0 5h1v1h-1zM6 5h1v1h-1zM8 5h1v1h-1zM11 5h1v1h-1zM12 5h1v1h-1zM15 5h1v1h-1zM16 5h1v1h-1zM19 5h1v1h-1zM22 5h1v1h-1zM28 5h1v1h-1zM0 6h1v1h-1zM1 6h1v1h-1zM2 6h1v1h-1zM3 6h1v1h-1zM4 6h1v1h-1zM5 6h1v1h-1zM6 6h1v1h-1zM8 6h1v1h-1zM10 6h1v1h-1zM12 6h1v1h-1zM14 6h1v1h-1zM16 6h1v1h-1zM18 6h1v1h-1zM20 6h1v1h-1zM22 6h1v1h-1zM23 6h1v1h-1zM24 6h1v1h-1zM25 6h1v1h-1zM26 6h1v1h-1zM27 6h1v1h-1zM28 6h1v1h-1zM9 7h1v1h-1zM10 7h1v1h-1zM11 7h1v1h-1zM13 7h1v1h-1zM17 7h1v1h-1zM18 7h1v1h-1zM0 8h1v1h-1zM3 8h1v1h-1zM5 8h1v1h-1zM6 8h1v1h-1zM8 8h1v1h-1zM9 8h1v1h-1zM10 8h1v1h-1zM11 8h1v1h-1zM12 8h1v1h-1zM14 8h1v1h-1zM15 8h1v1h-1zM16 8h1v1h-1zM19 8h1v1h-1zM21 8h1v1h-1zM23 8h1v1h-1zM2 9h1v1h-1zM3 9h1v1h-1zM7 9h1v1h-1zM8 9h1v1h-1zM10 9h1v1h-1zM11 9h1v1h-1zM13 9h1v1h-1zM17 9h1v1h-1zM18 9h1v1h-1zM20 9h1v1h-1zM22 9h1v1h-1zM25 9h1v1h-1zM28 9h1v1h-1zM3 10h1v1h-1zM4 10h1v1h-1zM5 10h1v1h-1zM6 10h1v1h-1zM8 10h1v1h-1zM13 10h1v1h-1zM14 10h1v1h-1zM19 10h1v1h-1zM20 10h1v1h-1zM23 10h1v1h-1zM24 10h1v1h-1zM25 10h1v1h-1zM26 10h1v1h-1zM27 10h1v1h-1zM3 11h1v1h-1zM5 11h1v1h-1zM9 11h1v1h-1zM11 11h1v1h-1zM12 11h1v1h-1zM13 11h1v1h-1zM19 11h1v1h-1zM20 11h1v1h-1zM21 11h1v1h-1zM22 11h1v1h-1zM26 11h1v1h-1zM27 11h1v1h-1zM0 12h1v1h-1zM2 12h1v1h-1zM5 12h1v1h-1zM6 12h1v1h-1zM7 12h1v1h-1zM9 12h1v1h-1zM14 12h1v1h-1zM17 12h1v1h-1zM19 12h1v1h-1zM20 12h1v1h-1zM21 12h1v1h-1zM22 12h1v1h-1zM25 12h1v1h-1zM27 12h1v1h-1zM28 12h1v1h-1zM0 13h1v1h-1zM1 13h1v1h-1zM2 13h1v1h-1zM3 13h1v1h-1zM5 13h1v1h-1zM7 13h1v1h-1zM10 13h1v1h-1zM13 13h1v1h-1zM14 13h1v1h-1zM19 13h1v1h-1zM20 13h1v1h-1zM0 14h1v1h-1zM1 14h1v1h-1zM3 14h1v1h-1zM4 14h1v1h-1zM5 14h1v1h-1zM6 14h1v1h-1zM9 14h1v1h-1zM13 14h1v1h-1zM14 14h1v1h-1zM17 14h1v1h-1zM18 14h1v1h-1zM21 14h1v1h-1zM22 14h1v1h-1zM24 14h1v1h-1zM25 14h1v1h-1zM26 14h1v1h-1zM27 14h1v1h-1zM28 14h1v1h-1zM0 15h1v1h-1zM1 15h1v1h-1zM5 15h1v1h-1zM7 15h1v1h-1zM9 15h1v1h-1zM15 15h1v1h-1zM17 15h1v1h-1zM19 15h1v1h-1zM20 15h1v1h-1zM21 15h1v1h-1zM24 15h1v1h-1zM25 15h1v1h-1zM27 15h1v1h-1zM2 16h1v1h-1zM3 16h1v1h-1zM4 16h1v1h-1zM5 16h1v1h-1zM6 16h1v1h-1zM7 16h1v1h-1zM8 16h1v1h-1zM11 16h1v1h-1zM13 16h1v1h-1zM16 16h1v1h-1zM17 16h1v1h-1zM19 16h1v1h-1zM20 16h1v1h-1zM21 16h1v1h-1zM27 16h1v1h-1zM3 17h1v1h-1zM5 17h1v1h-1zM10 17h1v1h-1zM11 17h1v1h-1zM13 17h1v1h-1zM14 17h1v1h-1zM16 17h1v1h-1zM18 17h1v1h-1zM21 17h1v1h-1zM22 17h1v1h-1zM23 17h1v1h-1zM25 17h1v1h-1zM28 17h1v1h-1zM0 18h1v1h-1zM2 18h1v1h-1zM4 18h1v1h-1zM5 18h1v1h-1zM6 18h1v1h-1zM7 18h1v1h-1zM8 18h1v1h-1zM12 18h1v1h-1zM14 18h1v1h-1zM20 18h1v1h-1zM23 18h1v1h-1zM24 18h1v1h-1zM27 18h1v1h-1zM28 18h1v1h-1zM2 19h1v1h-1zM3 19h1v1h-1zM4 19h1v1h-1zM9 19h1v1h-1zM11 19h1v1h-1zM14 19h1v1h-1zM17 19h1v1h-1zM18 19h1v1h-1zM19 19h1v1h-1zM21 19h1v1h-1zM22 19h1v1h-1zM23 19h1v1h-1zM27 19h1v1h-1zM28 19h1v1h-1zM0 20h1v1h-1zM5 20h1v1h-1zM6 20h1v1h-1zM7 20h1v1h-1zM8 20h1v1h-1zM9 20h1v1h-1zM12 20h1v1h-1zM15 20h1v1h-1zM16 20h1v1h-1zM20 20h1v1h-1zM21 20h1v1h-1zM22 20h1v1h-1zM23 20h1v1h-1zM24 20h1v1h-1zM26 20h1v1h-1zM8 21h1v1h-1zM9 21h1v1h-1zM10 21h1v1h-1zM11 21h1v1h-1zM12 21h1v1h-1zM14 21h1v1h-1zM17 21h1v1h-1zM20 21h1v1h-1zM24 21h1v1h-1zM26 21h1v1h-1zM27 21h1v1h-1zM28 21h1v1h-1zM0 22h1v1h-1zM1 22h1v1h-1zM2 22h1v1h-1zM3 22h1v1h-1zM4 22h1v1h-1zM5 22h1v1h-1zM6 22h1v1h-1zM9 22h1v1h-1zM12 22h1v1h-1zM16 22h1v1h-1zM17 22h1v1h-1zM18 22h1v1h-1zM20 22h1v1h-1zM22 22h1v1h-1zM24 22h1v1h-1zM27 22h1v1h-1zM0 23h1v1h-1zM6 23h1v1h-1zM8 23h1v1h-1zM9 23h1v1h-1zM10 23h1v1h-1zM11 23h1v1h-1zM14 23h1v1h-1zM16 23h1v1h-1zM20 23h1v1h-1zM24 23h1v1h-1zM25 23h1v1h-1zM26 23h1v1h-1zM0 24h1v1h-1zM2 24h1v1h-1zM3 24h1v1h-1zM4 24h1v1h-1zM6 24h1v1h-1zM9 24h1v1h-1zM10 24h1v1h-1zM15 24h1v1h-1zM16 24h1v1h-1zM17 24h1v1h-1zM18 24h1v1h-1zM20 24h1v1h-1zM21 24h1v1h-1zM22 24h1v1h-1zM23 24h1v1h-1zM24 24h1v1h-1zM27 24h1v1h-1zM28 24h1v1h-1zM0 25h1v1h-1zM2 25h1v1h-1zM3 25h1v1h-1zM4 25h1v1h-1zM6 25h1v1h-1zM8 25h1v1h-1zM10 25h1v1h-1zM12 25h1v1h-1zM13 25h1v1h-1zM19 25h1v1h-1zM22 25h1v1h-1zM23 25h1v1h-1zM24 25h1v1h-1zM25 25h1v1h-1zM26 25h1v1h-1zM27 25h1v1h-1zM0 26h1v1h-1zM2 26h1v1h-1zM3 26h1v1h-1zM4 26h1v1h-1zM6 26h1v1h-1zM9 26h1v1h-1zM10 26h1v1h-1zM11 26h1v1h-1zM13 26h1v1h-1zM14 26h1v1h-1zM21 26h1v1h-1zM24 26h1v1h-1zM25 26h1v1h-1zM26 26h1v1h-1zM28 26h1v1h-1zM0 27h1v1h-1zM6 27h1v1h-1zM9 27h1v1h-1zM11 27h1v1h-1zM12 27h1v1h-1zM14 27h1v1h-1zM15 27h1v1h-1zM17 27h1v1h-1zM19 27h1v1h-1zM20 27h1v1h-1zM21 27h1v1h-1zM24 27h1v1h-1zM27 27h1v1h-1zM0 28h1v1h-1zM1 28h1v1h-1zM2 28h1v1h-1zM3 28h1v1h-1zM4 28h1v1h-1zM5 28h1v1h-1zM6 28h1v1h-1zM8 28h1v1h-1zM10 28h1v1h-1zM11 28h1v1h-1zM13 28h1v1h-1zM14 28h1v1h-1zM15 28h1v1h-1zM17 28h1v1h-1zM20 28h1v1h-1zM24 28h1v1h-1zM27 28h1v1h-1z"/></svg></div>
         <div class="qrtext">
@@ -428,7 +421,7 @@
     <div class="ring" aria-hidden="true">
       <div class="glass"></div>
       <svg viewBox="0 0 200 200"><circle class="track" cx="100" cy="100" r="88" fill="none" stroke-width="5"></circle><circle class="prog" id="hprog" cx="100" cy="100" r="88" fill="none" stroke-width="5"></circle></svg>
-      <div class="num" id="hnum">5</div>
+      <div class="num" id="hnum">3</div>
     </div>
     <div class="month" id="hmonth">January</div>
   </div>
@@ -493,26 +486,27 @@
     var params = new URLSearchParams(location.search);
     var isHost = params.has("host");
 
-    /* ================= countdown (shared): 5 seconds = one year ================= */
+    /* ================= countdown (shared): 3 seconds = one year ================= */
     function runCountdown(numEl, progEl, monthEl, done) {
-      var MONTHS = ["January", "March", "June", "September", "December"];
+      var SECS = 3;
+      var MONTHS = ["January", "June", "December"];
       var C = 2 * Math.PI * 88;
       progEl.style.strokeDasharray = C.toFixed(1);
       progEl.style.transition = "none";
       progEl.style.strokeDashoffset = "0";
-      numEl.textContent = "5";
+      numEl.textContent = String(SECS);
       monthEl.textContent = MONTHS[0];
       void progEl.getBoundingClientRect();
       requestAnimationFrame(function () {
-        progEl.style.transition = "stroke-dashoffset 5s linear";
+        progEl.style.transition = "stroke-dashoffset " + SECS + "s linear";
         progEl.style.strokeDashoffset = C.toFixed(1);
       });
-      var s = 5;
+      var s = SECS;
       var timer = setInterval(function () {
         s -= 1;
         if (s <= 0) { clearInterval(timer); done(); return; }
         numEl.textContent = String(s);
-        monthEl.textContent = MONTHS[5 - s];
+        monthEl.textContent = MONTHS[SECS - s];
       }, 1000);
     }
 
@@ -613,7 +607,7 @@
       var showResult = function (w, animate) {
         var ws = worst(w), crashed = ws.k - 1;
         $("rName").textContent = label(w);
-        $("rHead").textContent = EMOJI[crashed] + " " + ASSETS[crashed].name + " crashed";
+        $("rHead").textContent = EMOJI[crashed] + " " + ASSETS[crashed].name;
         $("rJoke").textContent = ASSETS[crashed].joke;
         $("rDot").className = "dot " + KEYS[crashed];
         var d = Math.round(ws.v - 100);
